@@ -11,7 +11,7 @@ Two versions live in this repo:
 
 Art direction: black, ivory and one deep red (`#8e0d1e`, between crimson and bordeaux, never bright, never pink). Bodoni Moda + Jost. Flowing red satin (WebGL shader) behind the hero and the final section.
 
-Flow: hero with authority numbers → the video (a keyword is hidden in it) → Lola's own story (0 € → several thousand € a month, free) → client results with the original screenshots (Valentine first, 1 000 € → 3 000 € a month with her revenue chart; Betty +400 followers; Myriam 43,3 K views; first client +70 000 views; a coachée's WhatsApp message) → the mentorship → the visitor types the keyword to confirm the call on WhatsApp (message pre-filled with her first name and the keyword).
+Flow (no mention of a mentorship offer for now: the video itself is the value): hero with the title and the social proof right under it (+40 coachs, +10 M views on YouTube and Instagram, +13 000 followers) → the video, introduced by the hidden-keyword rule (no keyword = no call, no free audit of her situation and of her Instagram account) → client results (Valentine first, 1 000 € → 3 000 € a month, with her revenue chart redrawn cleanly from her screenshot; Betty +400 followers in a few weeks; a client's 70 000 views on her 4th post; a coachée's WhatsApp message; +40 coachs) → Lola's story (0 € → several thousand € a month, financially free) → the visitor types the keyword and sends it on WhatsApp.
 
 The client screenshots live in `v2/assets/` (cropped from Instagram stories, story interface removed). Click one on the page to enlarge it. The build embeds them in the HTML, so `dist/v2/index.html` stays a single file.
 
@@ -19,7 +19,7 @@ Everything Lola can change is in **`v2/src/config.js`**:
 
 - `whatsappNumber`: **placeholder right now**.
 - `keyword`: `BRAND` (case and accents are ignored).
-- `video`: YouTube / Vimeo link or id, or a file in `v2/assets/`. Empty = an elegant "la vidéo arrive ici" frame.
+- `video`: either drop the file, named exactly `video.mp4`, into `assets/` next to the page (it shows up on its own), or paste a YouTube / Vimeo / Google Drive link in `src`. Nothing yet = an elegant "la vidéo arrive ici" frame.
 - `portrait`: put the image in `v2/assets/`. Empty = a red monogram.
 - `proofs`: extra screenshots on top of the ones already in the results. Empty = the « Encore plus de preuves » block is hidden.
 - `stats`: the authority numbers.
@@ -30,7 +30,7 @@ Personalised link: `…/v2/?prenom=Julie` shows "Julie, avant notre appel" and p
 npm run dev:v2   # http://localhost:5174
 ```
 
-Deploy: upload `dist/v2/index.html` (add its `assets/` folder only if you use a video file or extra proofs from `config.js`). The page has `noindex` since it is meant to be sent by link before a call.
+Deploy: upload `dist/v2/index.html`, plus its `assets/` folder if you use `video.mp4` or extra proofs from `config.js`. The page has `noindex` since it is meant to be sent by link before a call.
 
 ---
 

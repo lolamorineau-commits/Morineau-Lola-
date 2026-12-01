@@ -9,15 +9,16 @@ export const CONFIG = {
   whatsappNumber: '33600000000',
 
   // Le mot-clé caché dans la vidéo. La visiteuse doit le taper en bas de
-  // page pour confirmer son appel (majuscules et accents ignorés).
+  // page pour pouvoir te l'envoyer (majuscules et accents ignorés).
   keyword: 'BRAND',
 
-  // La vidéo à regarder avant l'appel. Laisse `src` vide tant qu'elle n'est pas prête.
-  //   type: 'youtube' → src = l'identifiant (ex. 'dQw4w9WgXcQ') ou le lien complet
-  //   type: 'vimeo'   → src = l'identifiant numérique ou le lien complet
-  //   type: 'file'    → src = 'assets/video.mp4' (fichier posé dans v2/assets/)
+  // LA VIDÉO. Deux façons de la mettre :
+  //   1. Déposer le fichier, nommé exactement « video.mp4 », dans le dossier assets/
+  //      à côté de la page (v2/assets/ ici, ou assets/ chez ton hébergeur). Rien d'autre à faire.
+  //   2. Ou coller un lien dans `src` : YouTube (même non répertoriée), Vimeo ou Google Drive
+  //      (partage « tous les utilisateurs disposant du lien »).
   // ratio : '16/9' pour une vidéo horizontale, '9/16' pour un format Reel.
-  video: { type: 'youtube', src: '', ratio: '16/9', poster: '' },
+  video: { src: '', ratio: '16/9', poster: '' },
 
   // Portrait de Lola (section « Mon histoire »). Ex. 'assets/lola.jpg'
   portrait: '',
@@ -28,7 +29,7 @@ export const CONFIG = {
   // Tant que la liste est vide, le bloc « Encore plus de preuves » n'apparaît pas.
   proofs: [],
 
-  // Chiffres d'autorité (affichés en haut de page).
+  // Preuve sociale, affichée juste sous le titre.
   stats: [
     { value: 40, prefix: '+', suffix: '', label: 'coachs accompagnées' },
     { value: 10, prefix: '+', suffix: ' M', label: 'de vues sur YouTube et Instagram' },
@@ -38,8 +39,7 @@ export const CONFIG = {
   // Message pré-rempli envoyé à Lola quand le mot-clé est validé.
   whatsappMessage: ({ prenom, keyword }) =>
     [
-      `Bonjour Lola, ${prenom ? `c'est ${prenom}.` : 'c’est moi.'}`,
-      `J'ai regardé ta vidéo en entier. Le mot-clé : ${keyword}.`,
-      `Je confirme notre appel.`,
+      `Bonjour Lola${prenom ? `, c'est ${prenom}` : ''} !`,
+      `J'ai regardé ta vidéo jusqu'au bout. Le mot-clé : ${keyword}.`,
     ].join('\n'),
 };

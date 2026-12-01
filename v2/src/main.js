@@ -1,5 +1,5 @@
-// V2 « Prends ta place » : page à regarder avant l'appel de vente.
-// Hero (soie rouge WebGL) → vidéo + mot-clé → mon histoire → résultats clientes → preuves → mentorat → confirmation par mot-clé → WhatsApp.
+// V2 « Prends ta place » : page à regarder avant le premier appel.
+// Hero (titre + preuve sociale) → vidéo et mot-clé → résultats clientes → mon histoire → envoi du mot-clé sur WhatsApp.
 import { CONFIG } from './config.js';
 import { silk } from './silk.js';
 
@@ -7,79 +7,100 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/[\s ]/g, ' ');
+const NNBSP = ' ';
+const fmtNum = (n, dec = 0) =>
+  n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\s ]/g, NNBSP);
 const easeOutExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>';
 
-const ICON = {
-  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
-};
-
-// ── personalised greeting: lien envoyé par Lola avec ?prenom=Julie ──
-const params = new URLSearchParams(location.search);
-let prenomParam = (params.get('prenom') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-if (prenomParam) {
-  prenomParam = prenomParam.charAt(0).toUpperCase() + prenomParam.slice(1);
-  $('#hello').textContent = `${prenomParam}, avant notre appel`;
-  $('#gate [name=prenom]').value = prenomParam;
+// ── lien personnalisé envoyé par Lola : …/v2/?prenom=Julie ──
+let prenom = new URLSearchParams(location.search).get('prenom') || '';
+prenom = prenom.trim().replace(/\s+/g, ' ').slice(0, 40);
+if (prenom) {
+  prenom = prenom.charAt(0).toUpperCase() + prenom.slice(1);
+  $('#hello').textContent = `${prenom}, avant notre appel`;
 }
 
-// ── stats d'autorité ──
+// ── preuve sociale, juste sous le titre ──
 $('#stats').innerHTML = CONFIG.stats
   .map(
-    (s, i) => `<div class="stat rv" style="--d:${(0.75 + i * 0.12).toFixed(2)}s">
-      <dt><span class="pre">${esc(s.prefix)}</span><span data-count="${+s.value}">${fmt(s.value)}</span><span class="suf">${esc(s.suffix)}</span></dt>
+    (s, i) => `<div class="stat rv" style="--d:${(0.5 + i * 0.12).toFixed(2)}s">
+      <dt><span class="pre">${esc(s.prefix)}</span><span data-count="${+s.value}">${fmtNum(+s.value)}</span><span class="suf">${esc(s.suffix)}</span></dt>
       <dd>${esc(s.label)}</dd></div>`
   )
   .join('');
 
-// ── vidéo ──
-function videoEmbed(v) {
-  const src = String(v.src).trim();
-  if (v.type === 'vimeo') {
-    const m = src.match(/(?:vimeo\.com\/(?:video\/)?)?(\d+)(?:\/([a-z0-9]+))?/i);
-    if (!m) return null;
-    const hash = m[2] ? `&h=${m[2]}` : '';
-    return { url: `https://player.vimeo.com/video/${m[1]}?autoplay=1&title=0&byline=0&portrait=0&dnt=1${hash}`, thumb: '' };
+// ── le mot-clé, en cases à deviner ──
+$('#cipher').innerHTML = [...CONFIG.keyword].map((_, i) => `<span style="--i:${i}">?</span>`).join('');
+
+// ── vidéo : lien YouTube / Vimeo / Google Drive, fichier, ou assets/video.mp4 déposé à côté de la page ──
+function videoSource(raw) {
+  const src = String(raw || '').trim();
+  if (!src) return null;
+  let m;
+  if ((m = src.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]+)/))) {
+    return { kind: 'iframe', url: `https://drive.google.com/file/d/${m[1]}/preview` };
   }
-  const m = src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || src.match(/^([\w-]{11})$/);
-  if (!m) return null;
-  return {
-    url: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
-    thumb: `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`,
-  };
+  if (/vimeo\.com/.test(src) || /^\d{6,}$/.test(src)) {
+    m = src.match(/(\d{6,})(?:\/([a-z0-9]{6,}))?/i);
+    if (!m) return null;
+    return { kind: 'facade', url: `https://player.vimeo.com/video/${m[1]}?autoplay=1&title=0&byline=0&portrait=0&dnt=1${m[2] ? `&h=${m[2]}` : ''}` };
+  }
+  if ((m = src.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/) || src.match(/^([\w-]{11})$/))) {
+    return {
+      kind: 'facade',
+      url: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1&playsinline=1`,
+      thumb: `https://i.ytimg.com/vi/${m[1]}/maxresdefault.jpg`,
+    };
+  }
+  return { kind: 'file', url: src };
 }
 
-function renderVideo() {
+function showVideo(source) {
+  const v = CONFIG.video || {};
+  const el = $('#player');
+  if (!source) {
+    el.innerHTML = `<div class="player-soon"><div><span class="play">${PLAY}</span><p>La vidéo arrive ici.</p><small>Lola · avant notre appel</small></div></div>`;
+    return;
+  }
+  if (source.kind === 'file') {
+    el.innerHTML = `<video controls playsinline preload="metadata"${v.poster ? ` poster="${esc(v.poster)}"` : ''}><source src="${esc(source.url)}"></video>`;
+    return;
+  }
+  if (source.kind === 'iframe') {
+    el.innerHTML = `<iframe src="${esc(source.url)}" title="Vidéo de Lola Morineau" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+    return;
+  }
+  const poster = v.poster || source.thumb;
+  el.innerHTML = `<button class="facade" type="button" aria-label="Lancer la vidéo">${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ''}<span class="play">${PLAY}</span></button>`;
+  $('.facade', el).addEventListener('click', () => {
+    el.innerHTML = `<iframe src="${esc(source.url)}" title="Vidéo de Lola Morineau" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+  });
+}
+
+(function renderVideo() {
   const v = CONFIG.video || {};
   const el = $('#player');
   el.style.setProperty('--ratio', v.ratio || '16/9');
   if (v.ratio === '9/16') el.classList.add('vertical');
+  const source = videoSource(v.src);
+  if (source) return showVideo(source);
+  showVideo(null);
+  // emplacement « déposer la vidéo » : un fichier assets/video.mp4 à côté de la page suffit
+  fetch('assets/video.mp4', { method: 'HEAD' })
+    .then((r) => r.ok && showVideo({ kind: 'file', url: 'assets/video.mp4' }))
+    .catch(() => {});
+})();
 
-  if (!v.src) {
-    el.innerHTML = `<div class="player-soon"><div><span class="play">${ICON.play}</span><p>La vidéo arrive ici.</p><small>Lola · avant notre appel</small></div></div>`;
-    return;
-  }
-  if (v.type === 'file') {
-    el.innerHTML = `<video controls playsinline preload="metadata"${v.poster ? ` poster="${esc(v.poster)}"` : ''}><source src="${esc(v.src)}"></video>`;
-    return;
-  }
-  const embed = videoEmbed(v);
-  if (!embed) return;
-  const poster = v.poster || embed.thumb;
-  el.innerHTML = `<button class="facade" type="button" aria-label="Lancer la vidéo">${poster ? `<img src="${esc(poster)}" alt="" loading="lazy">` : ''}<span class="play">${ICON.play}</span></button>`;
-  $('.facade', el).addEventListener('click', () => {
-    el.innerHTML = `<iframe src="${esc(embed.url)}" title="Vidéo de Lola Morineau" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
-  });
+// ── portrait (seulement si Lola en fournit un) ──
+if (CONFIG.portrait) {
+  const portrait = $('#portrait');
+  portrait.innerHTML = `<img src="${esc(CONFIG.portrait)}" alt="Lola Morineau" loading="lazy"><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`;
+  portrait.hidden = false;
+  $('#story-grid').classList.add('has-portrait');
 }
-renderVideo();
 
-// ── portrait ──
-const portrait = $('#portrait');
-portrait.innerHTML = CONFIG.portrait
-  ? `<img src="${esc(CONFIG.portrait)}" alt="Lola Morineau" loading="lazy"><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`
-  : `<div class="portrait-ph"><span>L</span></div><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`;
-
-// ── preuves : les captures intégrées aux résultats + celles ajoutées dans config.proofs ──
+// ── preuves : agrandir au clic, + celles ajoutées dans config.proofs ──
 const lightbox = $('#lightbox');
 if (CONFIG.proofs.length) {
   $('#proofs').innerHTML = CONFIG.proofs
@@ -95,29 +116,26 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-zoom]');
   if (!b) return;
   const img = $('img', b);
-  $('img', lightbox).src = img.currentSrc || img.src;
-  $('img', lightbox).alt = img.alt;
+  $('img', lightbox).src = b.dataset.src || img.currentSrc || img.src;
+  $('img', lightbox).alt = img ? img.alt : b.dataset.caption || '';
   $('p', lightbox).textContent = b.dataset.caption || '';
   lightbox.showModal();
 });
 $('.lightbox-x', lightbox).addEventListener('click', () => lightbox.close());
 lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.close());
 
-// ── reveal + compteurs ──
+// ── apparitions + compteurs ──
 function countUp(el) {
   const target = +el.dataset.count;
   const dec = +(el.dataset.dec || 0);
-  const fmt = (n) =>
-    n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\s\u00a0]/g, '\u202f');
-  if (reduced) return (el.textContent = fmt(target));
-  const dur = 2000;
+  if (reduced) return (el.textContent = fmtNum(target, dec));
   const t0 = performance.now();
   const tick = (now) => {
-    const k = Math.min(1, (now - t0) / dur);
-    el.textContent = fmt(target * easeOutExpo(k));
+    const k = Math.min(1, (now - t0) / 2000);
+    el.textContent = fmtNum(target * easeOutExpo(k), dec);
     if (k < 1) requestAnimationFrame(tick);
   };
-  el.textContent = fmt(0);
+  el.textContent = fmtNum(0, dec);
   requestAnimationFrame(tick);
 }
 
@@ -137,12 +155,12 @@ const hero = $('#top');
 const heroEls = $$('.rv, .lines', hero);
 $$('.rv, .lines').forEach((el) => !hero.contains(el) && io.observe(el));
 
-// hero: on attend les polices pour que le titre arrive d'un bloc
+// hero : on attend les polices pour que le titre arrive d'un bloc
 const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
 fontsReady.then(() =>
   requestAnimationFrame(() => {
     heroEls.forEach((el) => el.classList.add('in'));
-    setTimeout(() => $$('[data-count]', hero).forEach(countUp), 650);
+    setTimeout(() => $$('[data-count]', hero).forEach(countUp), 500);
   })
 );
 
@@ -162,7 +180,7 @@ const silkIO = new IntersectionObserver((entries) => {
 silkIO.observe(hero);
 silkIO.observe($('#appel'));
 
-// ── confirmation par mot-clé ──
+// ── envoi du mot-clé ──
 const gate = $('#gate');
 const err = $('#gate-err');
 const kwInput = gate.elements.keyword;
@@ -197,10 +215,9 @@ gate.addEventListener('submit', (e) => {
   if (!typed) return fail('Entre le mot-clé que tu as entendu dans la vidéo.');
   if (typed !== norm(CONFIG.keyword)) return fail('Ce n’est pas le bon mot-clé. Il est dans la vidéo : regarde-la jusqu’au bout.', true);
 
-  const prenom = gate.elements.prenom.value.trim().slice(0, 40);
   const msg = CONFIG.whatsappMessage({ prenom, keyword: CONFIG.keyword.toUpperCase() });
   const open = $('.gate-open', gate);
-  $('.gate-title', open).textContent = prenom ? `C’est noté, ${prenom}.` : 'C’est noté.';
+  $('.gate-title', open).textContent = prenom ? `Parfait, ${prenom}.` : 'Parfait.';
   $('#wa').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   $('pre', open).textContent = msg;
   $('.gate-lock', gate).hidden = true;
@@ -209,7 +226,7 @@ gate.addEventListener('submit', (e) => {
   $('#wa').focus({ preventScroll: true });
 });
 
-// debug: __lolaV2.unlock() remplit le mot-clé et valide
+// debug : __lolaV2.unlock() remplit le mot-clé et valide
 window.__lolaV2 = {
   unlock() {
     kwInput.value = CONFIG.keyword;
