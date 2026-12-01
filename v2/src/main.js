@@ -22,6 +22,7 @@ if (prenom) {
 }
 
 // ── preuve sociale, juste sous le titre ──
+$('#stats').style.setProperty('--n', CONFIG.stats.length);
 $('#stats').innerHTML = CONFIG.stats
   .map(
     (s, i) => `<div class="stat rv" style="--d:${(0.55 + i * 0.1).toFixed(2)}s">

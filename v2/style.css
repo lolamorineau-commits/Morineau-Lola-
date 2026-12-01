@@ -79,7 +79,7 @@ h2 em { color: var(--rouge-lumiere); }
 .a { margin-top: clamp(28px, 4.5vh, 44px); font-family: var(--serif); font-size: clamp(26px, 3.4vw, 46px); line-height: 1.12; text-wrap: balance; }
 .a .u { display: inline-block; font-style: italic; color: var(--rouge-lumiere); text-decoration: underline; text-decoration-color: var(--rouge-lumiere); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .a-sub { margin: 20px auto 0; max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 300; color: var(--muted); }
-.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: clamp(40px, 6vh, 64px) auto 0; border-block: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); max-width: calc(var(--n, 3) * 250px); margin: clamp(40px, 6vh, 64px) auto 0; border-block: 1px solid var(--line); }
 .stat { padding: 18px 8px 20px; }
 .stat + .stat { border-left: 1px solid var(--line); }
 .stat dt { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 46px); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
