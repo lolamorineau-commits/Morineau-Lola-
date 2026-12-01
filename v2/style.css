@@ -72,9 +72,9 @@ h2 em { color: var(--rouge-lumiere); }
 .pill { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; padding: 12px 22px; border: 1px solid rgba(189, 32, 51, 0.6); border-radius: 999px;
   background: rgba(142, 13, 30, 0.22); font-size: 15px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .pill svg { width: 20px; height: 20px; flex: none; color: var(--rouge-lumiere); }
-.q { margin-top: clamp(30px, 5vh, 48px); font-size: clamp(38px, 5vw, 72px); line-height: 1.04; letter-spacing: -0.025em; }
+.q { margin-top: clamp(30px, 5vh, 48px); font-size: clamp(44px, 6.4vw, 92px); line-height: 1.04; letter-spacing: -0.025em; }
 .a { margin-top: clamp(28px, 4.5vh, 44px); font-family: var(--serif); font-size: clamp(26px, 3.4vw, 46px); line-height: 1.12; text-wrap: balance; }
-.a .u { display: inline-block; font-style: italic; color: var(--ivoire); text-decoration: underline; text-decoration-color: var(--rouge-lumiere); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.a .u { display: inline-block; font-style: italic; color: var(--rouge-lumiere); text-decoration: underline; text-decoration-color: var(--rouge-lumiere); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .a-sub { margin: 20px auto 0; max-width: 560px; font-size: clamp(17px, 1.6vw, 20px); font-weight: 300; color: var(--muted); }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; margin: clamp(40px, 6vh, 64px) auto 0; border-block: 1px solid var(--line); }
 .stat { padding: 18px 8px 20px; }
