@@ -177,8 +177,6 @@ p { margin: 0; }
 .ph-empty span { font-family: var(--serif); font-style: italic; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.2; }
 .ph-empty small { font-size: 10px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.75; }
 .ba-before .ph-main .ph-empty { color: var(--muted-ink); background: repeating-linear-gradient(135deg, rgba(26, 18, 19, 0.045) 0 2px, transparent 2px 11px), #ddd3c7; }
-.ba-after .ph-main .ph-empty { color: rgba(242, 235, 227, 0.75);
-  background: radial-gradient(90% 70% at 30% 15%, rgba(189, 32, 51, 0.6), transparent 60%), linear-gradient(160deg, var(--rouge), var(--rouge-nuit)); }
 .ph-child .ph-empty { color: var(--muted-ink); background: #ebe3d8; padding: 8px; }
 .ph-child .ph-empty span { font-size: 14px; }
 .ba-k { margin-bottom: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; }
@@ -191,6 +189,17 @@ p { margin: 0; }
 .ba-after .ba-txt { margin-top: 18px; color: var(--muted); }
 .ba-free { list-style: none; margin: 0; padding: 0; }
 .ba-free li { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; }
+/* aujourd'hui : le Reel + une petite galerie de voyage */
+.ba-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.m-clip { position: relative; grid-column: 1 / -1; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--rouge-nuit); }
+.m-clip video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.m-clip figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 14px; background: linear-gradient(rgba(11, 8, 9, 0), rgba(11, 8, 9, 0.78));
+  font-family: var(--serif); font-style: italic; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.3; color: var(--ivoire); text-wrap: balance; }
+.m-tile { position: relative; display: block; padding: 0; border: 0; aspect-ratio: 4 / 5; overflow: hidden; cursor: zoom-in; background: var(--rouge-nuit); }
+.m-tile img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); transition: transform 1.1s var(--ease); }
+.m-tile:hover img, .m-tile:focus-visible img { transform: scale(1.06); }
+.m-places { margin-top: 12px; font-size: 10px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
+
 .ba-arrow { position: absolute; z-index: 3; left: 50%; top: 30%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%;
   display: grid; place-items: center; background: var(--rouge); color: var(--ivoire);
   box-shadow: 0 0 0 8px rgba(142, 13, 30, 0.2), 0 20px 40px -12px rgba(0, 0, 0, 0.6); }

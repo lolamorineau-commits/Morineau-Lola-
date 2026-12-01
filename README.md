@@ -20,7 +20,7 @@ Everything Lola can change is in **`v2/src/config.js`**:
 - `whatsappNumber`: **placeholder right now**.
 - `keyword`: `BRAND` (case and accents are ignored).
 - `video`: either drop the file, named exactly `video.mp4`, into `assets/` next to the page (it shows up on its own), or paste a YouTube / Vimeo / Google Drive link in `src`. Nothing yet = an elegant "la vidéo arrive ici" frame.
-- `story`: the three photos of the before / after block (`before`, `child` for the small polaroid, `after`). Put them in `v2/assets/`. Empty = an « à venir » slot.
+- `story`: the « before » photo and the childhood polaroid (`child`, still to come). Put them in `v2/assets/`. Empty = an « à venir » slot. The « today » side (her travel Reel, looping and muted, plus six travel photos that enlarge on click) is written directly in `v2/index.html`.
 - `proofs`: extra screenshots on top of the ones already in the results. Empty = the « Encore plus de preuves » block is hidden.
 - `stats`: the authority numbers.
 
@@ -30,7 +30,7 @@ Personalised link: `…/v2/?prenom=Julie` shows "Julie, avant notre appel" and p
 npm run dev:v2   # http://localhost:5174
 ```
 
-Deploy: upload `dist/v2/index.html`, plus its `assets/` folder if you use `video.mp4` or extra proofs from `config.js`. The page has `noindex` since it is meant to be sent by link before a call.
+Deploy: upload the whole `dist/v2/` folder (`index.html` + `assets/`). Images are embedded in the HTML, but the « today » Reel (`assets/aujourdhui.mp4`) and a future `video.mp4` are served from `assets/`. The page has `noindex` since it is meant to be sent by link before a call.
 
 ---
 
