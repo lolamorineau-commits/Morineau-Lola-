@@ -1,4 +1,6 @@
 node_modules/
 www/app.js
 www/app.js.map
+v2/app.js
+v2/app.js.map
 .DS_Store
