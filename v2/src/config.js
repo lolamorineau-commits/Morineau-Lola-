@@ -20,8 +20,13 @@ export const CONFIG = {
   // ratio : '16/9' pour une vidéo horizontale, '9/16' pour un format Reel.
   video: { src: '', ratio: '16/9', poster: '' },
 
-  // Portrait de Lola (section « Mon histoire »). Ex. 'assets/lola.jpg'
-  portrait: '',
+  // Mon histoire, avant / après. Pose les photos dans v2/assets/ puis indique leur nom ici.
+  // Tant qu'une photo manque, la page affiche un emplacement « à venir ».
+  story: {
+    before: '', // toi avant : seule dans ta chambre      ex. 'assets/avant.jpg'
+    child: '', //  toi petite (petit polaroïd sur la photo avant)  ex. 'assets/petite.jpg'
+    after: '', //  toi aujourd'hui : en voyage, libre      ex. 'assets/aujourdhui.jpg'
+  },
 
   // Captures EN PLUS de celles déjà intégrées aux résultats (Valentine, Betty, la coachée).
   // Pose les images dans v2/assets/ puis liste-les ici :

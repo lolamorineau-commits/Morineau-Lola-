@@ -1,5 +1,5 @@
 // V2 « Prends ta place » : page à regarder avant le premier appel.
-// Hero (titre + preuve sociale) → vidéo et mot-clé → résultats clientes → mon histoire → envoi du mot-clé sur WhatsApp.
+// Hero (titre + preuve sociale) → résultats clientes → mon histoire (avant / après) → dernière étape : vidéo, mot-clé, WhatsApp.
 import { CONFIG } from './config.js';
 import { silk } from './silk.js';
 
@@ -92,12 +92,15 @@ function showVideo(source) {
     .catch(() => {});
 })();
 
-// ── portrait (seulement si Lola en fournit un) ──
-if (CONFIG.portrait) {
-  const portrait = $('#portrait');
-  portrait.innerHTML = `<img src="${esc(CONFIG.portrait)}" alt="Lola Morineau" loading="lazy"><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`;
-  portrait.hidden = false;
-  $('#story-grid').classList.add('has-portrait');
+// ── mon histoire : photos avant / après (emplacements tant qu'elles ne sont pas là) ──
+const PHOTOS = { 'ph-before': ['before', 'Moi, avant'], 'ph-child': ['child', 'Moi, petite'], 'ph-after': ['after', 'Moi, aujourd’hui'] };
+for (const [id, [key, alt]] of Object.entries(PHOTOS)) {
+  const fig = $('#' + id);
+  const src = (CONFIG.story || {})[key];
+  fig.innerHTML = src
+    ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`
+    : `<div class="ph-empty"><span>${esc(fig.dataset.label)}</span><small>à venir</small></div>`;
+  if (key === 'child') fig.insertAdjacentHTML('beforeend', '<figcaption>Moi, petite.</figcaption>');
 }
 
 // ── preuves : agrandir au clic, + celles ajoutées dans config.proofs ──
@@ -178,7 +181,7 @@ const silkIO = new IntersectionObserver((entries) => {
   s.setActive(visible.size > 0);
 });
 silkIO.observe(hero);
-silkIO.observe($('#appel'));
+silkIO.observe($('#video'));
 
 // ── envoi du mot-clé ──
 const gate = $('#gate');
@@ -191,7 +194,7 @@ function fail(message, withLink) {
   if (withLink) {
     err.append(' ');
     const a = document.createElement('a');
-    a.href = '#video';
+    a.href = '#player';
     a.textContent = 'Revoir la vidéo';
     err.append(a);
   }
@@ -215,15 +218,17 @@ gate.addEventListener('submit', (e) => {
   if (!typed) return fail('Entre le mot-clé que tu as entendu dans la vidéo.');
   if (typed !== norm(CONFIG.keyword)) return fail('Ce n’est pas le bon mot-clé. Il est dans la vidéo : regarde-la jusqu’au bout.', true);
 
+  // mot-clé juste : WhatsApp s'ouvre directement, message déjà écrit
   const msg = CONFIG.whatsappMessage({ prenom, keyword: CONFIG.keyword.toUpperCase() });
+  const href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   const open = $('.gate-open', gate);
-  $('.gate-title', open).textContent = prenom ? `Parfait, ${prenom}.` : 'Parfait.';
-  $('#wa').href = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  if (prenom) $('.gate-done', open).firstChild.textContent = `Parfait, ${prenom}. `;
+  $('#wa').href = href;
   $('pre', open).textContent = msg;
   $('.gate-lock', gate).hidden = true;
   open.hidden = false;
   open.classList.add('enter');
-  $('#wa').focus({ preventScroll: true });
+  window.open(href, '_blank', 'noopener');
 });
 
 // debug : __lolaV2.unlock() remplit le mot-clé et valide

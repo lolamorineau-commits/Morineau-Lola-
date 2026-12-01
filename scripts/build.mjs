@@ -8,14 +8,14 @@ import { existsSync } from 'node:fs';
 
 const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
 
-// Images referenced from the HTML as src="assets/…" are embedded, so the page stays one file.
+// Images under assets/ (in the HTML or in config.js) are embedded, so the page stays one file.
 async function inlineImages(html, dir) {
-  const refs = [...new Set([...html.matchAll(/src="(assets\/[^"]+\.(jpe?g|png|webp))"/g)].map((m) => m[1]))];
+  const refs = [...new Set([...html.matchAll(/(["'])(assets\/[^"']+\.(?:jpe?g|png|webp))\1/gi)].map((m) => m[2]))];
   for (const ref of refs) {
     if (!existsSync(`${dir}/${ref}`)) continue;
     const ext = ref.split('.').pop().toLowerCase();
-    const data = (await readFile(`${dir}/${ref}`)).toString('base64');
-    html = html.replaceAll(`src="${ref}"`, `src="data:${MIME[ext]};base64,${data}"`);
+    const uri = `data:${MIME[ext]};base64,${(await readFile(`${dir}/${ref}`)).toString('base64')}`;
+    html = html.replaceAll(`"${ref}"`, `"${uri}"`).replaceAll(`'${ref}'`, `'${uri}'`);
   }
   return html;
 }

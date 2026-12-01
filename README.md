@@ -11,7 +11,7 @@ Two versions live in this repo:
 
 Art direction: black, ivory and one deep red (`#8e0d1e`, between crimson and bordeaux, never bright, never pink). Bodoni Moda + Jost. Flowing red satin (WebGL shader) behind the hero and the final section.
 
-Flow (no mention of a mentorship offer for now: the video itself is the value): hero with the title and the social proof right under it (+40 coachs, +10 M views on YouTube and Instagram, +13 000 followers) → the video, introduced by the hidden-keyword rule (no keyword = no call, no free audit of her situation and of her Instagram account) → client results (Valentine first, 1 000 € → 3 000 € a month, with her revenue chart redrawn cleanly from her screenshot; Betty +400 followers in a few weeks; a client's 70 000 views on her 4th post; a coachée's WhatsApp message; +40 coachs) → Lola's story (0 € → several thousand € a month, financially free) → the visitor types the keyword and sends it on WhatsApp.
+Flow (no mention of a mentorship offer for now: the video itself is the value; one single call to action, the video, placed last so the visitor reads the whole page): hero with the title and the social proof right under it (+40 coachs, +10 M views on YouTube and Instagram, +13 000 followers), no buttons → client results (Valentine first, 1 000 € → 3 000 € a month, with her revenue chart redrawn cleanly from her screenshot; Betty +400 followers in a few weeks; a client's 70 000 views on her 4th post; a coachée's WhatsApp message; +40 coachs) → Lola's story as one before / after block (alone in her room making YouTube videos, no help, no money → free, travelling, several thousand € a month), with photo slots → last step: the hidden-keyword rule (no keyword = no call, no free audit of her situation and of her Instagram account), the video, and the keyword field that opens Lola's personal WhatsApp with the message written.
 
 The client screenshots live in `v2/assets/` (cropped from Instagram stories, story interface removed). Click one on the page to enlarge it. The build embeds them in the HTML, so `dist/v2/index.html` stays a single file.
 
@@ -20,7 +20,7 @@ Everything Lola can change is in **`v2/src/config.js`**:
 - `whatsappNumber`: **placeholder right now**.
 - `keyword`: `BRAND` (case and accents are ignored).
 - `video`: either drop the file, named exactly `video.mp4`, into `assets/` next to the page (it shows up on its own), or paste a YouTube / Vimeo / Google Drive link in `src`. Nothing yet = an elegant "la vidéo arrive ici" frame.
-- `portrait`: put the image in `v2/assets/`. Empty = a red monogram.
+- `story`: the three photos of the before / after block (`before`, `child` for the small polaroid, `after`). Put them in `v2/assets/`. Empty = an « à venir » slot.
 - `proofs`: extra screenshots on top of the ones already in the results. Empty = the « Encore plus de preuves » block is hidden.
 - `stats`: the authority numbers.
 
