@@ -37,7 +37,7 @@
 
     <!-- ───────── 2 · La vidéo (et le mot-clé caché dedans) ───────── -->
     <section class="sec" id="video">
-      <div class="col">
+      <div class="col col-video">
         <p class="eyebrow rv">Ne me crois pas sur parole</p>
         <h2 class="rv">Regarde la vidéo avant notre appel&#8239;:</h2>
         <div class="player rv" id="player"></div>
@@ -67,63 +67,53 @@
       </div>
     </section>
 
-    <!-- ───────── 3 · Les résultats de mes clientes (Valentine d'abord) ───────── -->
+    <!-- ───────── 3 · Les résultats de mes clientes : seulement les preuves, bien en grand ───────── -->
     <section class="sec" id="resultats">
-      <div class="col">
+      <div class="col col-proofs">
         <h2 class="big rv">Voici les résultats de mes clientes. <em>Ce n’est que le début.</em></h2>
 
-        <article class="card rise rv">
-          <div class="card-media media-chart">
-            <p class="media-k">Ses revenus mensuels</p>
+        <figure class="proof proof-wide rise rv">
+          <div class="media-chart">
+            <p class="media-k">Valentine · ses revenus mensuels</p>
             <span class="x3" aria-hidden="true"><i>×</i>3</span>
             <!-- Redessiné d'après la capture de Valentine : même axe, mêmes barres, sans les annotations -->
-            <div class="vchart" role="img" aria-label="Revenus mensuels de Valentine : entre 450 et 1 050 € environ avant, puis environ 2 000 € après">
-              <div class="vchart-plot">
-                <div class="vchart-y" aria-hidden="true">
-                  <span style="--p: 100%">3&#8239;000&#8239;€</span><span style="--p: 75%">2&#8239;250&#8239;€</span><span style="--p: 50%">1&#8239;500&#8239;€</span><span style="--p: 25%">750&#8239;€</span><span style="--p: 0%">0&#8239;€</span>
+              <div class="vchart" role="img" aria-label="Revenus mensuels de Valentine : entre 450 et 1 050 € environ avant, puis environ 2 000 € après">
+                <div class="vchart-plot">
+                  <div class="vchart-y" aria-hidden="true">
+                    <span style="--p: 100%">3&#8239;000&#8239;€</span><span style="--p: 75%">2&#8239;250&#8239;€</span><span style="--p: 50%">1&#8239;500&#8239;€</span><span style="--p: 25%">750&#8239;€</span><span style="--p: 0%">0&#8239;€</span>
+                  </div>
+                  <div class="vchart-bars" aria-hidden="true">
+                    <i style="--h: 14.7%; --i: 0"></i><i style="--h: 35.3%; --i: 1"></i><i style="--h: 21%; --i: 2"></i><i style="--h: 35.7%; --i: 3"></i><i style="--h: 25.7%; --i: 4"></i><i class="after" style="--h: 66.7%; --i: 5"></i>
+                  </div>
                 </div>
-                <div class="vchart-bars" aria-hidden="true">
-                  <i style="--h: 14.7%; --i: 0"></i><i style="--h: 35.3%; --i: 1"></i><i style="--h: 21%; --i: 2"></i><i style="--h: 35.7%; --i: 3"></i><i style="--h: 25.7%; --i: 4"></i><i class="after" style="--h: 66.7%; --i: 5"></i>
-                </div>
+                <div class="vchart-x" aria-hidden="true"><span>Avant</span><span class="after">Après</span></div>
               </div>
-              <div class="vchart-x" aria-hidden="true"><span>Avant</span><span class="after">Après</span></div>
+            <button class="link-proof" type="button" data-zoom data-src="assets/preuve-valentine.jpg" data-caption="Valentine · la capture originale">Voir la capture originale</button>
+          </div>
+        </figure>
+
+        <div class="wall">
+          <figure class="proof proof-video rv">
+            <div class="vt">
+              <video id="temoignages" src="assets/temoignages.mp4" poster="assets/temoignages-poster.jpg" playsinline preload="metadata" aria-label="Témoignages vidéo de mes clientes"></video>
+              <button class="vt-play" type="button" aria-label="Lancer les témoignages vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>
             </div>
-          </div>
-          <h3>Valentine</h3>
-          <p>De 1&#8239;000&nbsp;€ à 3&#8239;000&nbsp;€ par mois, de manière régulière. Ses revenus ont plus que doublé un mois et demi après le début de son accompagnement.</p>
-          <button class="link-proof" type="button" data-zoom data-src="assets/preuve-valentine.jpg" data-caption="Valentine · la capture originale">Voir la capture originale</button>
-        </article>
-
-        <article class="card rv">
-          <div class="card-media media-shot">
+          </figure>
+          <figure class="proof rv">
+            <button class="shot-frame" type="button" data-zoom data-caption="Meryam · une vente à 7k"><img src="assets/preuve-meryam.jpg" width="831" height="1193" alt="Une vente à 7k pour Meryam : nouvelle cliente signée pour les 6 prochains mois dans son mentorat" loading="lazy" /></button>
+          </figure>
+          <figure class="proof rv">
+            <button class="shot-frame" type="button" data-zoom data-caption="Le message d’une coachée"><img src="assets/preuve-coachee.jpg" width="652" height="1088" alt="Message WhatsApp d’une coachée racontant sa première séance avec sa cliente idéale" loading="lazy" /></button>
+          </figure>
+          <figure class="proof rv">
             <button class="shot-frame" type="button" data-zoom data-caption="Betty · 3 jours après son réel"><img src="assets/preuve-betty.jpg" width="550" height="238" alt="Message de Betty : 3 jours après mon réel, +400 abonnés, 5 messages privés qui m’attendent" loading="lazy" /></button>
-          </div>
-          <h3>Betty</h3>
-          <p>+400 abonnés et 5 messages privés, 3 jours après son réel. En quelques semaines d’accompagnement.</p>
-        </article>
-
-        <article class="card rv">
-          <div class="card-media media-number">
+          </figure>
+          <figure class="proof proof-number rv">
             <p class="num"><span class="plus">+</span><span data-count="70000">70&#8239;000</span></p>
             <p class="num-unit">vues</p>
-          </div>
-          <h3>Une cliente</h3>
-          <p>70&#8239;000 vues sur son 4<sup>e</sup> post.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ───────── 4 · Leurs messages ───────── -->
-    <section class="sec" id="messages">
-      <div class="col">
-        <p class="eyebrow rv">Leurs messages</p>
-        <article class="card rv">
-          <div class="card-media media-shot">
-            <button class="shot-frame shot-tall" type="button" data-zoom data-caption="Le message d’une coachée"><img src="assets/preuve-coachee.jpg" width="652" height="1088" alt="Message WhatsApp d’une coachée racontant sa première séance avec sa cliente idéale" loading="lazy" /></button>
-          </div>
-          <h3>Une coachée</h3>
-          <p>Après la première séance de son accompagnement de 6 mois, avec sa cliente idéale&#8239;: «&#8239;prendre pleinement ma place&#8239;!&#8239;»</p>
-        </article>
+            <p class="num-k">sur le 4<sup>e</sup> post d’une cliente</p>
+          </figure>
+        </div>
 
         <p class="social rv"><span class="social-num"><span class="plus">+</span>40</span><span class="social-txt">coachs <em>accompagnées.</em></span></p>
       </div>
@@ -156,11 +146,12 @@
                 <figure class="m-clip">
                   <video id="clip" src="assets/aujourdhui.mp4" poster="assets/aujourdhui-poster.jpg" muted loop playsinline preload="metadata" aria-label="Moi, aujourd’hui, au sommet face à la mer"></video>
                 </figure>
+                <figure class="m-tile m-video"><video src="assets/hanoi.mp4" poster="assets/hanoi-poster.jpg" muted loop playsinline preload="metadata" aria-label="Moi, en route pour Hanoï"></video></figure>
                 <button class="m-tile" type="button" data-zoom data-caption="Moi, aujourd’hui" style="--pos: 50% 62%"><img src="assets/g-temple.webp" width="825" height="1100" alt="Moi, aujourd’hui, en méditation dans un temple" loading="lazy" /></button>
                 <button class="m-tile" type="button" data-zoom data-caption="Moi, aujourd’hui" style="--pos: 72% 70%"><img src="assets/g-hamac.webp" width="825" height="1100" alt="Moi, aujourd’hui, dans un hamac face à la mer" loading="lazy" /></button>
                 <button class="m-tile" type="button" data-zoom data-caption="Moi, aujourd’hui" style="--pos: 86% 50%"><img src="assets/g-amis.webp" width="1100" height="825" alt="Un dîner entre amis, en voyage" loading="lazy" /></button>
               </div>
-              <p class="m-places">Bali · Thaïlande · Montréal</p>
+              <p class="m-places">Bali · Thaïlande · Vietnam · Montréal</p>
             </div>
             <div class="ba-copy">
               <p class="ba-k">Aujourd’hui</p>

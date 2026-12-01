@@ -92,10 +92,26 @@ function showVideo(source) {
     .catch(() => {});
 })();
 
-// ── le Reel « aujourd'hui » : en boucle, sans le son, seulement quand il est à l'écran ──
-const clip = $('#clip');
-if (clip && !reduced) {
-  new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause()), { threshold: 0.25 }).observe(clip);
+// ── les vidéos « aujourd'hui » : en boucle, sans le son, seulement quand elles sont à l'écran ──
+const loops = [...document.querySelectorAll('#parcours video[loop]')];
+if (!reduced) {
+  const loopIO = new IntersectionObserver(
+    (entries) => entries.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())),
+    { threshold: 0.25 }
+  );
+  loops.forEach((v) => loopIO.observe(v));
+}
+
+// ── témoignages vidéo : un grand bouton lecture, avec le son ──
+const vt = document.querySelector('.vt');
+if (vt) {
+  const v = vt.querySelector('video');
+  vt.querySelector('.vt-play').addEventListener('click', () => {
+    v.controls = true;
+    v.play().catch(() => {});
+  });
+  v.addEventListener('play', () => vt.classList.add('playing'));
+  v.addEventListener('ended', () => vt.classList.remove('playing'));
 }
 
 // ── preuves : agrandir une capture au clic ──
