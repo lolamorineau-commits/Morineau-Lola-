@@ -92,16 +92,6 @@ function showVideo(source) {
     .catch(() => {});
 })();
 
-// ── mon histoire : photos avant / après (emplacements tant qu'elles ne sont pas là) ──
-const PHOTOS = { 'ph-before': ['before', 'Moi, avant'] };
-for (const [id, [key, alt]] of Object.entries(PHOTOS)) {
-  const fig = $('#' + id);
-  const src = (CONFIG.story || {})[key];
-  fig.innerHTML = src
-    ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`
-    : `<div class="ph-empty"><span>${esc(fig.dataset.label)}</span><small>à venir</small></div>`;
-}
-
 // ── le Reel « aujourd'hui » : en boucle, sans le son, seulement quand il est à l'écran ──
 const clip = $('#clip');
 if (clip && !reduced) {
