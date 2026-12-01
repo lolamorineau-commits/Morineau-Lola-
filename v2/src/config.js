@@ -4,9 +4,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
-  // Numéro WhatsApp, format international SANS « + » ni espaces.
-  // ⚠️ Placeholder : remplace-le par le vrai numéro avant de publier.
-  whatsappNumber: '33600000000',
+  // Numéro WhatsApp personnel de Lola (+33 7 43 50 25 28), format international SANS « + » ni espaces.
+  whatsappNumber: '33743502528',
 
   // Le mot-clé caché dans la vidéo. La visiteuse doit le taper en bas de
   // page pour pouvoir te l'envoyer (majuscules et accents ignorés).

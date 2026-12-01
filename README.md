@@ -17,7 +17,7 @@ The client screenshots live in `v2/assets/` (cropped from Instagram stories, sto
 
 Everything Lola can change is in **`v2/src/config.js`**:
 
-- `whatsappNumber`: **placeholder right now**.
+- `whatsappNumber`: Lola's personal WhatsApp (international format, no « + », no spaces).
 - `keyword`: `BRAND` (case and accents are ignored).
 - `video`: either drop the file, named exactly `video.mp4`, into `assets/` next to the page (it shows up on its own), or paste a YouTube / Vimeo / Google Drive link in `src`. Nothing yet = an elegant "la vidéo arrive ici" frame.
 - Results, messages and the « today » photos are written directly in `v2/index.html` (one card each), with their images in `v2/assets/`.
