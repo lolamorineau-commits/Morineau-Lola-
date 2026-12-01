@@ -1,5 +1,5 @@
 // V2 « Prends ta place » : page à regarder avant le premier appel.
-// Hero (titre + preuve sociale) → résultats clientes → mon histoire (avant / après) → dernière étape : vidéo, mot-clé, WhatsApp.
+// Question + réponse → vidéo et mot-clé (WhatsApp) → résultats clientes → leurs messages → mon parcours → « On se voit à l'appel ».
 import { CONFIG } from './config.js';
 import { silk } from './silk.js';
 
@@ -18,13 +18,13 @@ let prenom = new URLSearchParams(location.search).get('prenom') || '';
 prenom = prenom.trim().replace(/\s+/g, ' ').slice(0, 40);
 if (prenom) {
   prenom = prenom.charAt(0).toUpperCase() + prenom.slice(1);
-  $('#hello').textContent = `${prenom}, avant notre appel`;
+  $('#hello').textContent = `${prenom}, à regarder avant ton appel`;
 }
 
 // ── preuve sociale, juste sous le titre ──
 $('#stats').innerHTML = CONFIG.stats
   .map(
-    (s, i) => `<div class="stat rv" style="--d:${(0.5 + i * 0.12).toFixed(2)}s">
+    (s, i) => `<div class="stat rv" style="--d:${(0.55 + i * 0.1).toFixed(2)}s">
       <dt><span class="pre">${esc(s.prefix)}</span><span data-count="${+s.value}">${fmtNum(+s.value)}</span><span class="suf">${esc(s.suffix)}</span></dt>
       <dd>${esc(s.label)}</dd></div>`
   )
@@ -98,18 +98,8 @@ if (clip && !reduced) {
   new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause()), { threshold: 0.25 }).observe(clip);
 }
 
-// ── preuves : agrandir au clic, + celles ajoutées dans config.proofs ──
+// ── preuves : agrandir une capture au clic ──
 const lightbox = $('#lightbox');
-if (CONFIG.proofs.length) {
-  $('#proofs').innerHTML = CONFIG.proofs
-    .map(
-      (p, i) => `<figure class="proof rv" style="--d:${((i % 4) * 0.08).toFixed(2)}s">
-        <button class="shot-frame" type="button" data-zoom data-caption="${esc(p.caption || '')}"><img src="${esc(p.src)}" alt="${esc(p.caption || 'Capture d’un résultat')}" loading="lazy"></button>
-        ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`
-    )
-    .join('');
-  $('#more-proofs').hidden = false;
-}
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-zoom]');
   if (!b) return;
@@ -162,12 +152,6 @@ fontsReady.then(() =>
   })
 );
 
-// ── nav ──
-const nav = $('#nav');
-const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
-addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
 // ── soie : ne tourne que quand le hero ou la section finale sont visibles ──
 const s = silk($('#silk'), { reduced });
 const visible = new Set();
@@ -176,7 +160,7 @@ const silkIO = new IntersectionObserver((entries) => {
   s.setActive(visible.size > 0);
 });
 silkIO.observe(hero);
-silkIO.observe($('#video'));
+silkIO.observe($('#fin'));
 
 // ── envoi du mot-clé ──
 const gate = $('#gate');

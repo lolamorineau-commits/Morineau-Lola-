@@ -11,7 +11,7 @@ Two versions live in this repo:
 
 Art direction: black, ivory and one deep red (`#8e0d1e`, between crimson and bordeaux, never bright, never pink). Bodoni Moda + Jost. Flowing red satin (WebGL shader) behind the hero and the final section.
 
-Flow (no mention of a mentorship offer for now: the video itself is the value; one single call to action, the video, placed last so the visitor reads the whole page): hero with the title and the social proof right under it (+40 coachs, +10 M views on YouTube and Instagram, +13 000 followers), no buttons → client results (Valentine first, 1 000 € → 3 000 € a month, with her revenue chart redrawn cleanly from her screenshot; Betty +400 followers in a few weeks; a client's 70 000 views on her 4th post; a coachée's WhatsApp message; +40 coachs) → Lola's story as one before / after block the ideal client can recognise herself in (lost: didn't know where to go, how to get views, how to grow her business, couldn't make money → free, travelling, several thousand € a month), with her real photos, her travel Reel and a small gallery → last step: the hidden-keyword rule (no keyword = no call, no free audit of her situation and of her Instagram account), the video, and the keyword field that opens Lola's personal WhatsApp with the message written.
+Structure (modelled on a classic pre-call page, adapted to Lola; no mentorship pitch, only client results for now): « À regarder avant ton appel » + who it is for + the headline question (« Est-il possible de passer à 3 000 € par mois, juste grâce à ton personal branding ? ») answered by a client result (Valentine, 1 000 € → 3 000 € a month) and the social proof (+40 coachs, +10 M views, +13 000 followers) → « Ne me crois pas sur parole » and the video, with the hidden keyword sent to Lola's personal WhatsApp → one card per client result (Valentine's revenue chart redrawn cleanly, Betty +400 followers, a client's 70 000 views on her 4th post) → « Leurs messages » (a coachée's WhatsApp message) and +40 coachs → « Mon parcours », one before / after block (how she felt before → free and travelling, with her summit Reel and three travel photos) → « On se voit à l'appel. »
 
 The client screenshots live in `v2/assets/` (cropped from Instagram stories, story interface removed). Click one on the page to enlarge it. The build embeds them in the HTML, so `dist/v2/index.html` stays a single file.
 
@@ -20,8 +20,7 @@ Everything Lola can change is in **`v2/src/config.js`**:
 - `whatsappNumber`: **placeholder right now**.
 - `keyword`: `BRAND` (case and accents are ignored).
 - `video`: either drop the file, named exactly `video.mp4`, into `assets/` next to the page (it shows up on its own), or paste a YouTube / Vimeo / Google Drive link in `src`. Nothing yet = an elegant "la vidéo arrive ici" frame.
-- `story`: the « before » photo (in `v2/assets/`). Empty = an « à venir » slot. The « today » side (her travel Reel, looping and muted, plus six travel photos that enlarge on click) is written directly in `v2/index.html`.
-- `proofs`: extra screenshots on top of the ones already in the results. Empty = the « Encore plus de preuves » block is hidden.
+- Results, messages and the « today » photos are written directly in `v2/index.html` (one card each), with their images in `v2/assets/`.
 - `stats`: the authority numbers.
 
 Personalised link: `…/v2/?prenom=Julie` shows "Julie, avant notre appel" and pre-fills her first name.

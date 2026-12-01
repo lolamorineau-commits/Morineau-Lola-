@@ -20,13 +20,7 @@ export const CONFIG = {
   // ratio : '16/9' pour une vidéo horizontale, '9/16' pour un format Reel.
   video: { src: '', ratio: '16/9', poster: '' },
 
-  // Captures EN PLUS de celles déjà intégrées aux résultats (Valentine, Betty, la coachée).
-  // Pose les images dans v2/assets/ puis liste-les ici :
-  //   { src: 'assets/preuve-prenom.jpg', caption: 'Prénom · le résultat en une ligne' },
-  // Tant que la liste est vide, le bloc « Encore plus de preuves » n'apparaît pas.
-  proofs: [],
-
-  // Preuve sociale, affichée juste sous le titre.
+  // Preuve sociale, affichée sous la réponse en haut de page.
   stats: [
     { value: 40, prefix: '+', suffix: '', label: 'coachs accompagnées' },
     { value: 10, prefix: '+', suffix: ' M', label: 'de vues sur YouTube et Instagram' },

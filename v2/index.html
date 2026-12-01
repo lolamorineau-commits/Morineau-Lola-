@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Lola Morineau · Avant notre appel</title>
-  <meta name="description" content="Avant ton appel avec Lola Morineau : regarde la vidéo et trouve le mot-clé." />
+  <meta name="description" content="À regarder avant ton appel avec Lola Morineau." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#0b0809" />
   <meta property="og:title" content="Lola Morineau · Avant notre appel" />
-  <meta property="og:description" content="Prends ta place. Toute ta place." />
+  <meta property="og:description" content="Est-il possible de passer à 3 000 € par mois, juste grâce à ton personal branding ?" />
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,52 +19,64 @@
   <canvas id="silk" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
 
-  <header class="nav" id="nav">
-    <a class="wordmark" href="#top">Lola <em>Morineau</em></a>
-  </header>
-
   <main>
-    <!-- ───────── Hero : titre, puis la preuve sociale tout de suite. Aucun bouton : le seul appel à l'action, c'est la vidéo en bas. ───────── -->
+    <!-- ───────── 1 · L'accroche : une question, puis la réponse par un résultat client ───────── -->
     <section class="hero" id="top">
-      <div class="hero-inner">
-        <p class="eyebrow rv"><span class="rule"></span><span id="hello">Avant notre appel</span></p>
-        <h1 class="display lines">
-          <span class="l"><span>Prends ta place.</span></span>
-          <span class="l"><em>Toute ta place.</em></span>
-        </h1>
+      <div class="col">
+        <a class="wordmark rv" href="#top">Lola <em>Morineau</em></a>
+        <p class="eyebrow rv" id="hello">À regarder avant ton appel</p>
+        <p class="pill rv" style="--d: 0.1s">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L22 20.5H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4.6M12 17.4v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          Uniquement pour les coachs, expertes et entrepreneures déjà lancées
+        </p>
+        <h1 class="q rv" style="--d: 0.2s">Est-il possible de passer à 3&nbsp;000&nbsp;€ par mois, juste grâce à ton personal branding&#8239;?</h1>
+        <p class="a rv" style="--d: 0.35s">Valentine l’a fait&#8239;: <span class="u">de 1&nbsp;000&nbsp;€ à 3&nbsp;000&nbsp;€ par mois.</span></p>
+        <p class="a-sub rv" style="--d: 0.45s">+ des clientes alignées, sans courir après personne (je t’explique tout dans la vidéo).</p>
         <dl class="stats" id="stats" aria-label="En chiffres"></dl>
-        <p class="lede rv" style="--d: 0.9s">Une vidéo va t’aider à vendre plus, et plus cher, grâce à ton personal branding. Elle t’attend tout en bas de cette page, avec un mot-clé caché dedans.</p>
       </div>
     </section>
 
-    <!-- ───────── 01 · Résultats clientes (Valentine d'abord) ───────── -->
-    <section class="sec sec-dark results" id="resultats">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker rv"><span>01</span>Leurs résultats</p>
-          <h2 class="lines"><span class="l"><span>Mes clientes, elles aussi,</span></span><span class="l"><span><em>prennent leur place.</em></span></span></h2>
-          <p class="sub rv">Des captures originales, pas des promesses.</p>
-        </header>
+    <!-- ───────── 2 · La vidéo (et le mot-clé caché dedans) ───────── -->
+    <section class="sec" id="video">
+      <div class="col">
+        <p class="eyebrow rv">Ne me crois pas sur parole</p>
+        <h2 class="rv">Regarde la vidéo avant notre appel&#8239;:</h2>
+        <div class="player rv" id="player"></div>
+        <p class="vid-note rv">Que tu postes déjà sans résultat ou que tu ne saches pas par où commencer, ton appel est réservé. Regarde la vidéo jusqu’au bout&#8239;: on ira droit à l’essentiel pendant l’appel.</p>
 
-        <article class="feature rise rv">
-          <div class="feature-copy">
-            <p class="feature-k"><span>N°1</span>Valentine</p>
-            <div class="climb">
-              <div class="climb-chart">
-                <svg class="climb-line" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M2 97 C 110 94, 165 74, 205 46 S 278 6, 298 3" />
-                </svg>
-              </div>
-              <div class="climb-vals">
-                <span class="climb-from">1&nbsp;000<span class="cur">€</span></span>
-                <span class="climb-to">3&#8239;000<span class="cur">€</span></span>
-              </div>
+        <form class="gate rv" id="gate" novalidate autocomplete="off">
+          <div class="gate-lock">
+            <div class="cipher" id="cipher" aria-hidden="true"></div>
+            <p class="gate-title">Un mot-clé est caché dans cette vidéo.</p>
+            <p class="gate-rule">Envoie-le-moi sur mon WhatsApp personnel. Sans lui, pas d’appel&#8239;: ni audit gratuit de ta situation, ni audit complet de ton compte Instagram.</p>
+            <div class="gate-row">
+              <label class="field"><span>Le mot-clé</span><input name="keyword" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="gate-err" /></label>
+              <button class="btn" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3z"/></svg>
+                Envoyer sur WhatsApp
+              </button>
             </div>
-            <p class="feature-txt">par mois, <em>de manière régulière.</em></p>
-            <span class="case-x" aria-label="multiplié par trois"><i>×</i>3</span>
+            <p class="gate-err" id="gate-err" role="alert"></p>
           </div>
+          <div class="gate-open" hidden>
+            <p class="gate-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mot-clé validé</p>
+            <p class="gate-title gate-done">Parfait. <em>Ton message est prêt sur WhatsApp.</em></p>
+            <p class="gate-note">WhatsApp ne s’est pas ouvert&#8239;? <a id="wa" target="_blank" rel="noopener">Envoie-le-moi ici</a>.</p>
+            <details class="preview"><summary>Voir le message</summary><pre></pre></details>
+          </div>
+        </form>
+      </div>
+    </section>
 
-          <figure class="vchart-fig">
+    <!-- ───────── 3 · Les résultats de mes clientes (Valentine d'abord) ───────── -->
+    <section class="sec" id="resultats">
+      <div class="col">
+        <h2 class="big rv">Voici les résultats de mes clientes. <em>Ce n’est que le début.</em></h2>
+
+        <article class="card rise rv">
+          <div class="card-media media-chart">
+            <p class="media-k">Ses revenus mensuels</p>
+            <span class="x3" aria-hidden="true"><i>×</i>3</span>
             <!-- Redessiné d'après la capture de Valentine : même axe, mêmes barres, sans les annotations -->
             <div class="vchart" role="img" aria-label="Revenus mensuels de Valentine : entre 450 et 1 050 € environ avant, puis environ 2 000 € après">
               <div class="vchart-plot">
@@ -77,67 +89,52 @@
               </div>
               <div class="vchart-x" aria-hidden="true"><span>Avant</span><span class="after">Après</span></div>
             </div>
-            <figcaption>
-              <span>Ses revenus mensuels</span>
-              Le point de bascule&#8239;: ses revenus ont plus que doublé un mois et demi après le début de son accompagnement. Ensuite, 3&#8239;000&nbsp;€ par mois, de manière régulière.
-              <button class="link-proof" type="button" data-zoom data-src="assets/preuve-valentine.jpg" data-caption="Valentine · la capture originale">Voir la capture originale</button>
-            </figcaption>
-          </figure>
-        </article>
-
-        <div class="tiles">
-          <article class="tile tile-betty rv">
-            <p class="tile-who">Betty <small>en quelques semaines d’accompagnement</small></p>
-            <figure class="shot shot-msg">
-              <button class="shot-frame" type="button" data-zoom data-caption="Betty · 3 jours après son réel"><img src="assets/preuve-betty.jpg" width="550" height="238" alt="Message de Betty : 3 jours après mon réel, +400 abonnés, 5 messages privés qui m’attendent" loading="lazy" /></button>
-            </figure>
-            <div class="tile-body">
-              <p class="tile-num"><span class="plus">+</span><span data-count="400">400</span></p>
-              <p class="tile-unit">abonnés</p>
-              <p class="tile-txt">3 jours après son réel, avec 5 messages privés qui l’attendent. En moins d’un mois.</p>
-            </div>
-          </article>
-
-          <article class="tile rv" style="--d: 0.1s">
-            <p class="tile-who">Une cliente</p>
-            <div class="tile-body">
-              <p class="tile-num"><span class="plus">+</span><span data-count="70000">70&#8239;000</span></p>
-              <p class="tile-unit">vues</p>
-              <p class="tile-txt">sur son 4<sup>e</sup> post.</p>
-            </div>
-          </article>
-        </div>
-
-        <article class="voice rv">
-          <div class="voice-copy">
-            <span class="voice-mark" aria-hidden="true">“</span>
-            <blockquote>
-              <p>Ça me donne 10x plus envie d’aller dans cette direction. Je sens que je peux vraiment me l’accorder, m’assumer et m’éclater avec, <em>prendre pleinement ma place&#8239;!</em> C’est tellement une évidence&#8239;!</p>
-            </blockquote>
-            <p class="voice-who">Une coachée <small>après la première séance de son accompagnement de 6 mois, avec sa cliente idéale</small></p>
           </div>
-          <figure class="shot shot-tall">
-            <button class="shot-frame" type="button" data-zoom data-caption="Le message d’une coachée"><img src="assets/preuve-coachee.jpg" width="652" height="1088" alt="Message WhatsApp d’une coachée racontant sa première séance avec sa cliente idéale" loading="lazy" /></button>
-            <figcaption><span>Capture originale</span></figcaption>
-          </figure>
+          <h3>Valentine</h3>
+          <p>De 1&#8239;000&nbsp;€ à 3&#8239;000&nbsp;€ par mois, de manière régulière. Ses revenus ont plus que doublé un mois et demi après le début de son accompagnement.</p>
+          <button class="link-proof" type="button" data-zoom data-src="assets/preuve-valentine.jpg" data-caption="Valentine · la capture originale">Voir la capture originale</button>
         </article>
 
-        <div class="more" id="more-proofs" hidden>
-          <div class="more-head"><h3>Encore plus de preuves.</h3></div>
-          <div class="proofs" id="proofs"></div>
-        </div>
+        <article class="card rv">
+          <div class="card-media media-shot">
+            <button class="shot-frame" type="button" data-zoom data-caption="Betty · 3 jours après son réel"><img src="assets/preuve-betty.jpg" width="550" height="238" alt="Message de Betty : 3 jours après mon réel, +400 abonnés, 5 messages privés qui m’attendent" loading="lazy" /></button>
+          </div>
+          <h3>Betty</h3>
+          <p>+400 abonnés et 5 messages privés, 3 jours après son réel. En quelques semaines d’accompagnement.</p>
+        </article>
+
+        <article class="card rv">
+          <div class="card-media media-number">
+            <p class="num"><span class="plus">+</span><span data-count="70000">70&#8239;000</span></p>
+            <p class="num-unit">vues</p>
+          </div>
+          <h3>Une cliente</h3>
+          <p>70&#8239;000 vues sur son 4<sup>e</sup> post.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────── 4 · Leurs messages ───────── -->
+    <section class="sec" id="messages">
+      <div class="col">
+        <p class="eyebrow rv">Leurs messages</p>
+        <article class="card rv">
+          <div class="card-media media-shot">
+            <button class="shot-frame shot-tall" type="button" data-zoom data-caption="Le message d’une coachée"><img src="assets/preuve-coachee.jpg" width="652" height="1088" alt="Message WhatsApp d’une coachée racontant sa première séance avec sa cliente idéale" loading="lazy" /></button>
+          </div>
+          <h3>Une coachée</h3>
+          <p>Après la première séance de son accompagnement de 6 mois, avec sa cliente idéale&#8239;: «&#8239;prendre pleinement ma place&#8239;!&#8239;»</p>
+        </article>
 
         <p class="social rv"><span class="social-num"><span class="plus">+</span>40</span><span class="social-txt">coachs <em>accompagnées.</em></span></p>
       </div>
     </section>
 
-    <!-- ───────── 02 · Mon histoire : un seul bloc avant / après ───────── -->
-    <section class="sec sec-ivory story" id="histoire">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker rv"><span>02</span>Mon histoire</p>
-          <h2 class="lines"><span class="l"><span>Moi aussi, je ne savais pas</span></span><span class="l"><span><em>comment avancer.</em></span></span></h2>
-        </header>
+    <!-- ───────── 5 · Mon parcours : avant / après ───────── -->
+    <section class="sec sec-ivory" id="parcours">
+      <div class="col col-wide">
+        <p class="eyebrow rv">Mon parcours</p>
+        <h2 class="big rv">Moi aussi, je ne savais pas <em>comment avancer.</em></h2>
 
         <div class="ba rv">
           <div class="ba-side ba-before">
@@ -167,82 +164,31 @@
               <p class="m-places">Bali · Thaïlande · Montréal</p>
             </div>
             <div class="ba-copy">
-            <p class="ba-k">Aujourd’hui</p>
-            <p class="ba-title"><em>Libre.</em></p>
-            <ul class="ba-free">
-              <li>Je voyage où je veux.</li>
-              <li>Je fais ce que je veux.</li>
-              <li>Je suis moi-même.</li>
-            </ul>
-            <p class="ba-txt">Plusieurs milliers d’euros par mois. Financièrement libre.</p>
+              <p class="ba-k">Aujourd’hui</p>
+              <p class="ba-title"><em>Libre.</em></p>
+              <ul class="ba-free">
+                <li>Je voyage où je veux.</li>
+                <li>Je fais ce que je veux.</li>
+                <li>Je suis moi-même.</li>
+              </ul>
+              <p class="ba-txt">Plusieurs milliers d’euros par mois. Financièrement libre.</p>
             </div>
           </div>
         </div>
-
-        <p class="ba-bridge rv">Tu en es là, toi aussi&#8239;? <em>La vidéo t’attend juste en dessous.</em></p>
       </div>
     </section>
 
-    <div class="band" aria-hidden="true">
-      <div class="band-track">
-        <span>Libre</span><i></i><span>Je voyage où je veux</span><i></i><span>Je fais ce que je veux</span><i></i><span>Je suis moi-même</span><i></i>
-        <span>Libre</span><i></i><span>Je voyage où je veux</span><i></i><span>Je fais ce que je veux</span><i></i><span>Je suis moi-même</span><i></i>
-      </div>
-    </div>
-
-    <!-- ───────── Dernière étape : la vidéo, le mot-clé, WhatsApp ───────── -->
-    <section class="sec final" id="video">
-      <div class="wrap">
-        <header class="sec-head">
-          <p class="kicker kicker-last rv"><span class="rule"></span>Dernière étape</p>
-          <h2 class="lines"><span class="l"><span>Avant notre appel,</span></span><span class="l"><span>regarde la vidéo</span></span><span class="l"><span><em>et trouve le mot-clé.</em></span></span></h2>
-        </header>
-
-        <div class="cipher rv">
-          <div class="cipher-code" id="cipher" aria-hidden="true"></div>
-          <div class="cipher-copy">
-            <p class="cipher-title">Un mot-clé est caché dans cette vidéo.</p>
-            <p class="cipher-rule">Si tu ne me l’envoies pas&#8239;:</p>
-            <ul class="cipher-lose">
-              <li>pas d’appel avec moi&#8239;;</li>
-              <li>pas d’audit personnalisé et gratuit de ta situation&#8239;;</li>
-              <li>pas d’audit complet de ton compte Instagram.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="player rv" id="player"></div>
-
-        <form class="gate rv" id="gate" novalidate autocomplete="off">
-          <div class="gate-lock">
-            <p class="gate-title">Tu l’as trouvé&#8239;? <em>Envoie-le-moi directement sur mon WhatsApp personnel.</em></p>
-            <div class="gate-row">
-              <label class="field"><span>Le mot-clé</span><input name="keyword" autocapitalize="characters" spellcheck="false" maxlength="40" required aria-describedby="gate-err" /></label>
-              <button class="btn" type="submit">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3z"/></svg>
-                Envoyer sur WhatsApp
-              </button>
-            </div>
-            <p class="gate-err" id="gate-err" role="alert"></p>
-          </div>
-          <div class="gate-open" hidden>
-            <p class="gate-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Mot-clé validé</p>
-            <p class="gate-title gate-done">Parfait. <em>Ton message est prêt sur WhatsApp.</em></p>
-            <p class="gate-note">WhatsApp ne s’est pas ouvert&#8239;? <a id="wa" target="_blank" rel="noopener">Envoie-le-moi ici</a>.</p>
-            <details class="preview"><summary>Voir le message</summary><pre></pre></details>
-          </div>
-        </form>
+    <!-- ───────── 6 · Fin ───────── -->
+    <section class="fin" id="fin">
+      <div class="col">
+        <p class="fin-t rv">On se voit à l’appel.</p>
+        <p class="eyebrow rv">Lola Morineau</p>
       </div>
     </section>
-
   </main>
 
   <footer class="foot">
-    <div class="wrap foot-inner">
-      <a class="wordmark" href="#top">Lola <em>Morineau</em></a>
-      <p>Personal branding</p>
-      <p class="fine">Les résultats présentés sont les miens et ceux de mes clientes. Ils dépendent de l’implication de chacune et ne constituent pas une promesse de résultat.</p>
-    </div>
+    <p>Les résultats présentés sont ceux de mes clientes. Ils dépendent de l’implication de chacune et ne constituent pas une promesse de résultat.</p>
   </footer>
 
   <dialog class="lightbox" id="lightbox" aria-label="Capture">
