@@ -23,6 +23,7 @@ export const CONFIG = {
   // Preuve sociale, affichée sous la réponse en haut de page.
   stats: [
     { value: 40, prefix: '+', suffix: '', label: 'coachs accompagnées' },
+    { value: 10, prefix: '+', suffix: ' M', label: 'de vues générées' },
     { value: 13000, prefix: '+', suffix: '', label: 'abonnés' },
   ],
 
