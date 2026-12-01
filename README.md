@@ -30,7 +30,9 @@ npm run build    # writes dist/index.html, one self-contained file
 
 ## Deploy
 
-`dist/index.html` is the whole site (HTML, CSS, JS and three.js inlined). Upload that one file anywhere: Netlify Drop, Vercel, GitHub Pages, any web host. Fonts load from Google Fonts. Everything else is in the file.
+`dist/index.html` is the whole site (HTML, CSS, JS and three.js inlined). Upload that one file anywhere: Netlify Drop, Vercel, any web host. Fonts load from Google Fonts. Everything else is in the file.
+
+**GitHub Pages (free, already set up):** the build also writes `docs/index.html`. In the repository go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, pick the branch and the **/docs** folder, then **Save**. The site appears at `https://lolamorineau-commits.github.io/Morineau-Lola-/` about a minute later.
 
 ## Structure
 

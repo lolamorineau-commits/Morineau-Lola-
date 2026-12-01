@@ -8,9 +8,30 @@ function loadImage(src) {
     const img = new Image();
     img.decoding = 'async';
     img.onload = () => resolve(img);
-    img.onerror = reject;
+    img.onerror = () => reject(new Error('Image illisible'));
     img.src = src;
   });
+}
+
+/**
+ * Decode the photo WITHOUT a blob: URL. Blob URLs are blocked by Safari on pages opened from a file,
+ * by sandboxed previews and by strict Content-Security-Policies, which made uploads fail silently.
+ */
+async function decodePhoto(file) {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      return await createImageBitmap(file, { imageOrientation: 'from-image' });
+    } catch {
+      /* older engines reject the option or the format: fall back to a data: URL */
+    }
+  }
+  const dataUrl = await new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error || new Error('Lecture du fichier impossible'));
+    r.readAsDataURL(file);
+  });
+  return loadImage(dataUrl);
 }
 
 async function detectFace(img) {
@@ -118,12 +139,11 @@ export async function processSelfie(fileOrCanvas, grid) {
   if (fileOrCanvas instanceof HTMLCanvasElement) {
     square = fileOrCanvas;
   } else {
-    const url = URL.createObjectURL(fileOrCanvas);
+    const img = await decodePhoto(fileOrCanvas);
     try {
-      const img = await loadImage(url);
       square = await cropSquare(img);
     } finally {
-      URL.revokeObjectURL(url);
+      if (typeof img.close === 'function') img.close();
     }
   }
   const circle = circleMask(square);

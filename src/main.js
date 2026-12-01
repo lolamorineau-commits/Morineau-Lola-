@@ -41,6 +41,7 @@ const skipBtn = $('#skip');
 const drop = $('#drop');
 const dropImg = drop.querySelector('.drop-img');
 const fileInput = $('#file');
+const dropError = $('#drop-error');
 
 const quiz = new Quiz($('#quiz'), {
   onWhatsApp(btn) {
@@ -100,6 +101,7 @@ function schedule(at, fn) {
 async function begin(source) {
   if (state.busy) return;
   state.busy = true;
+  dropError.hidden = true;
   drop.classList.add('loading');
   try {
     const selfie = await processSelfie(source, lowPower ? 104 : 148);
@@ -120,6 +122,8 @@ async function begin(source) {
     play();
   } catch (e) {
     console.error(e);
+    dropError.textContent = 'Cette photo n’a pas pu être lue. Essaie avec une autre (JPG ou PNG), ou une capture d’écran.';
+    dropError.hidden = false;
     drop.classList.add('error');
     setTimeout(() => drop.classList.remove('error'), 2400);
   } finally {
