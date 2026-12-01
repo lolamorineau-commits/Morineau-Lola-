@@ -79,38 +79,36 @@ portrait.innerHTML = CONFIG.portrait
   ? `<img src="${esc(CONFIG.portrait)}" alt="Lola Morineau" loading="lazy"><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`
   : `<div class="portrait-ph"><span>L</span></div><figcaption><span>Lola Morineau</span><span>Libre</span></figcaption>`;
 
-// ── preuves ──
-const proofsEl = $('#proofs');
+// ── preuves : les captures intégrées aux résultats + celles ajoutées dans config.proofs ──
 const lightbox = $('#lightbox');
 if (CONFIG.proofs.length) {
-  proofsEl.innerHTML = CONFIG.proofs
+  $('#proofs').innerHTML = CONFIG.proofs
     .map(
       (p, i) => `<figure class="proof rv" style="--d:${((i % 4) * 0.08).toFixed(2)}s">
-        <button class="proof-btn" type="button" data-i="${i}" aria-label="Agrandir : ${esc(p.caption || 'capture')}"><img src="${esc(p.src)}" alt="${esc(p.caption || '')}" loading="lazy"></button>
+        <button class="shot-frame" type="button" data-zoom data-caption="${esc(p.caption || '')}"><img src="${esc(p.src)}" alt="${esc(p.caption || 'Capture d’un résultat')}" loading="lazy"></button>
         ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`
     )
     .join('');
-  proofsEl.addEventListener('click', (e) => {
-    const b = e.target.closest('.proof-btn');
-    if (!b) return;
-    const p = CONFIG.proofs[+b.dataset.i];
-    $('img', lightbox).src = p.src;
-    $('img', lightbox).alt = p.caption || '';
-    $('p', lightbox).textContent = p.caption || '';
-    lightbox.showModal();
-  });
-  $('.lightbox-x', lightbox).addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.close());
-} else {
-  const ph = ['Première cliente · +70 000 vues', 'Valentine · 3 000 € en un mois', 'Message cliente', 'Statistiques'];
-  proofsEl.innerHTML = ph
-    .map((c, i) => `<figure class="proof rv" style="--d:${(i * 0.08).toFixed(2)}s"><div class="proof-ph"><span>Capture à venir</span></div><figcaption>${esc(c)}</figcaption></figure>`)
-    .join('');
+  $('#more-proofs').hidden = false;
 }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-zoom]');
+  if (!b) return;
+  const img = $('img', b);
+  $('img', lightbox).src = img.currentSrc || img.src;
+  $('img', lightbox).alt = img.alt;
+  $('p', lightbox).textContent = b.dataset.caption || '';
+  lightbox.showModal();
+});
+$('.lightbox-x', lightbox).addEventListener('click', () => lightbox.close());
+lightbox.addEventListener('click', (e) => e.target === lightbox && lightbox.close());
 
 // ── reveal + compteurs ──
 function countUp(el) {
   const target = +el.dataset.count;
+  const dec = +(el.dataset.dec || 0);
+  const fmt = (n) =>
+    n.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\s\u00a0]/g, '\u202f');
   if (reduced) return (el.textContent = fmt(target));
   const dur = 2000;
   const t0 = performance.now();
@@ -119,7 +117,7 @@ function countUp(el) {
     el.textContent = fmt(target * easeOutExpo(k));
     if (k < 1) requestAnimationFrame(tick);
   };
-  el.textContent = '0';
+  el.textContent = fmt(0);
   requestAnimationFrame(tick);
 }
 

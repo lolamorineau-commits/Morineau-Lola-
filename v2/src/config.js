@@ -22,15 +22,16 @@ export const CONFIG = {
   // Portrait de Lola (section « Mon histoire »). Ex. 'assets/lola.jpg'
   portrait: '',
 
-  // Captures des résultats. Pose les images dans v2/assets/ puis liste-les ici :
-  //   { src: 'assets/preuve-valentine.jpg', caption: 'Valentine · 3 000 € en un mois' },
-  // Tant que la liste est vide, la page affiche des emplacements « capture à venir ».
+  // Captures EN PLUS de celles déjà intégrées aux résultats (Valentine, Betty, la coachée).
+  // Pose les images dans v2/assets/ puis liste-les ici :
+  //   { src: 'assets/preuve-prenom.jpg', caption: 'Prénom · le résultat en une ligne' },
+  // Tant que la liste est vide, le bloc « Encore plus de preuves » n'apparaît pas.
   proofs: [],
 
   // Chiffres d'autorité (affichés en haut de page).
   stats: [
-    { value: 40, prefix: '', suffix: '', label: 'coachs accompagnées' },
-    { value: 10, prefix: '+', suffix: ' M', label: 'de vues' },
+    { value: 40, prefix: '+', suffix: '', label: 'coachs accompagnées' },
+    { value: 10, prefix: '+', suffix: ' M', label: 'de vues sur YouTube et Instagram' },
     { value: 13000, prefix: '+', suffix: '', label: 'abonnés' },
   ],
 

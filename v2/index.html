@@ -104,18 +104,13 @@
         <header class="sec-head">
           <p class="kicker rv"><span>03</span>Leurs résultats</p>
           <h2 class="lines"><span class="l"><span>Mes clientes, elles aussi,</span></span><span class="l"><span><em>prennent leur place.</em></span></span></h2>
+          <p class="sub rv">Des captures originales, pas des promesses.</p>
         </header>
 
-        <div class="cases">
-          <article class="case rv">
-            <p class="case-who">Ma première cliente</p>
-            <p class="case-num"><span class="plus">+</span><span data-count="70000">70&#8239;000</span></p>
-            <p class="case-unit">vues</p>
-            <p class="case-txt">sur son tout premier post.</p>
-          </article>
-
-          <article class="case case-val rv" style="--d: 0.12s">
-            <p class="case-who">Valentine</p>
+        <!-- N°1 · Valentine, le plus gros résultat -->
+        <article class="feature case-val rv">
+          <div class="feature-copy">
+            <p class="feature-k"><span>N°1</span>Valentine</p>
             <div class="climb">
               <div class="climb-chart">
                 <svg class="climb-line" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
@@ -127,16 +122,67 @@
                 <span class="climb-to">3&#8239;000<span class="cur">€</span></span>
               </div>
             </div>
-            <p class="case-txt">en un mois, avec mon mentorat.</p>
-            <span class="case-x" aria-label="multiplié par trois">×3</span>
+            <p class="feature-txt">par mois, <em>de manière régulière.</em></p>
+            <span class="case-x" aria-label="multiplié par trois"><i>×</i>3</span>
+          </div>
+          <figure class="shot shot-chart">
+            <button class="shot-frame" type="button" data-zoom data-caption="Valentine · ses revenus avant et après le mentorat"><img src="assets/preuve-valentine.jpg" width="600" height="294" alt="Graphique des revenus mensuels de Valentine, avant et après le mentorat" loading="lazy" /></button>
+            <figcaption><span>Capture originale</span>Ses revenus ont plus que doublé un mois et demi après avoir rejoint le mentorat.</figcaption>
+          </figure>
+        </article>
+
+        <div class="tiles">
+          <article class="tile tile-betty rv">
+            <p class="tile-who">Betty <small>après 1 mois de mentorat</small></p>
+            <div class="tile-body">
+              <p class="tile-num"><span class="plus">+</span><span data-count="400">400</span></p>
+              <p class="tile-unit">abonnés</p>
+              <p class="tile-txt">3 jours après son réel, et 5 messages privés qui l’attendent.</p>
+            </div>
+            <figure class="shot shot-msg">
+              <button class="shot-frame" type="button" data-zoom data-caption="Betty · 3 jours après son réel"><img src="assets/preuve-betty.jpg" width="558" height="248" alt="Message de Betty : 3 jours après mon réel, +400 abonnés, 5 messages privés qui m’attendent" loading="lazy" /></button>
+            </figure>
+          </article>
+
+          <article class="tile rv" style="--d: 0.1s">
+            <p class="tile-who">Myriam</p>
+            <div class="tile-body">
+              <p class="tile-num"><span data-count="43.3" data-dec="1">43,3</span><span class="k">K</span></p>
+              <p class="tile-unit">vues</p>
+              <p class="tile-txt">sur une seule vidéo.</p>
+            </div>
+          </article>
+
+          <article class="tile rv" style="--d: 0.2s">
+            <p class="tile-who">Ma première cliente</p>
+            <div class="tile-body">
+              <p class="tile-num"><span class="plus">+</span><span data-count="70000">70&#8239;000</span></p>
+              <p class="tile-unit">vues</p>
+              <p class="tile-txt">sur son tout premier post.</p>
+            </div>
           </article>
         </div>
 
-        <div class="proofs-head">
-          <h3 class="rv">Les preuves.</h3>
-          <p class="rv" style="--d: 0.1s">Des captures, pas des promesses.</p>
+        <article class="voice rv">
+          <div class="voice-copy">
+            <span class="voice-mark" aria-hidden="true">“</span>
+            <blockquote>
+              <p>Ça me donne 10x plus envie d’aller dans cette direction. Je sens que je peux vraiment me l’accorder, m’assumer et m’éclater avec, <em>prendre pleinement ma place&#8239;!</em> C’est tellement une évidence&#8239;!</p>
+            </blockquote>
+            <p class="voice-who">Une coachée <small>après la première séance de son accompagnement de 6 mois, avec sa cliente idéale</small></p>
+          </div>
+          <figure class="shot shot-tall">
+            <button class="shot-frame" type="button" data-zoom data-caption="Le message d’une coachée"><img src="assets/preuve-coachee.jpg" width="652" height="1088" alt="Message WhatsApp d’une coachée racontant sa première séance avec sa cliente idéale" loading="lazy" /></button>
+            <figcaption><span>Capture originale</span></figcaption>
+          </figure>
+        </article>
+
+        <div class="more" id="more-proofs" hidden>
+          <div class="more-head">
+            <h3>Encore plus de preuves.</h3>
+          </div>
+          <div class="proofs" id="proofs"></div>
         </div>
-        <div class="proofs" id="proofs"></div>
       </div>
     </section>
 

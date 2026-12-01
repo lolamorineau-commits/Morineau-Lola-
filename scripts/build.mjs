@@ -6,7 +6,21 @@ import { build } from 'esbuild';
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 
-async function bundle({ entry, dir, out }) {
+const MIME = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+
+// Images referenced from the HTML as src="assets/…" are embedded, so the page stays one file.
+async function inlineImages(html, dir) {
+  const refs = [...new Set([...html.matchAll(/src="(assets\/[^"]+\.(jpe?g|png|webp))"/g)].map((m) => m[1]))];
+  for (const ref of refs) {
+    if (!existsSync(`${dir}/${ref}`)) continue;
+    const ext = ref.split('.').pop().toLowerCase();
+    const data = (await readFile(`${dir}/${ref}`)).toString('base64');
+    html = html.replaceAll(`src="${ref}"`, `src="data:${MIME[ext]};base64,${data}"`);
+  }
+  return html;
+}
+
+async function bundle({ entry, dir, out, inline = false }) {
   const js = await build({
     entryPoints: [entry],
     bundle: true,
@@ -22,13 +36,14 @@ async function bundle({ entry, dir, out }) {
   html = html
     .replace('<link rel="stylesheet" href="style.css" />', () => `<style>${css}</style>`)
     .replace('<script type="module" src="app.js"></script>', () => `<script type="module">${code}</script>`);
+  if (inline) html = await inlineImages(html, dir);
   await mkdir(out.replace(/\/[^/]+$/, ''), { recursive: true });
   await writeFile(out, html);
   console.log(`${out}  ${(html.length / 1024).toFixed(0)} KB`);
 }
 
 await bundle({ entry: 'src/main.js', dir: 'www', out: 'dist/index.html' });
-await bundle({ entry: 'v2/src/main.js', dir: 'v2', out: 'dist/v2/index.html' });
+await bundle({ entry: 'v2/src/main.js', dir: 'v2', out: 'dist/v2/index.html', inline: true });
 if (existsSync('v2/assets')) {
   await cp('v2/assets', 'dist/v2/assets', { recursive: true, filter: (src) => !src.endsWith('.gitkeep') });
 }
