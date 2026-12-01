@@ -172,16 +172,11 @@ main, .foot { position: relative; z-index: 1; }
 .ph-main { aspect-ratio: 4 / 5; overflow: hidden; }
 .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ba-before .ph-main img { filter: grayscale(1) contrast(1.05); }
-.ph-child { position: absolute; right: -5%; bottom: -7%; width: 40%; padding: 8px 8px 34px; background: #fff; transform: rotate(4deg);
-  box-shadow: 0 26px 50px -20px rgba(26, 18, 19, 0.55); }
-.ph-child img, .ph-child .ph-empty { aspect-ratio: 1; height: auto; }
-.ph-child figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-family: var(--serif); font-style: italic; font-size: 16px; color: var(--encre); }
+.ph-empty { aspect-ratio: 1; height: auto; }
 .ph-empty { display: grid; place-items: center; align-content: center; gap: 8px; width: 100%; height: 100%; padding: 14px; text-align: center; }
 .ph-empty span { font-family: var(--serif); font-style: italic; font-size: clamp(16px, 1.6vw, 22px); line-height: 1.2; }
 .ph-empty small { font-size: 10px; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.75; }
 .ba-before .ph-main .ph-empty { color: var(--muted-ink); background: repeating-linear-gradient(135deg, rgba(26, 18, 19, 0.045) 0 2px, transparent 2px 11px), #ddd3c7; }
-.ph-child .ph-empty { color: var(--muted-ink); background: #ebe3d8; padding: 8px; }
-.ph-child .ph-empty span { font-size: 14px; }
 .ba-k { margin-bottom: 12px; font-size: 11px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; }
 .ba-before .ba-k { color: var(--muted-ink); }
 .ba-after .ba-k { color: var(--rouge-lumiere); }
@@ -192,6 +187,8 @@ main, .foot { position: relative; z-index: 1; }
 .ba-after .ba-txt { margin-top: 18px; color: var(--muted); }
 .ba-free { list-style: none; margin: 0; padding: 0; }
 .ba-free li { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.25; }
+.ba-before .ba-free li { font-size: clamp(21px, 2vw, 28px); line-height: 1.3; }
+.ba-before .ba-txt { margin-top: 18px; }
 /* aujourd'hui : le Reel + une petite galerie de voyage */
 .ba-mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .m-clip { position: relative; grid-column: 1 / -1; margin: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--rouge-nuit); }

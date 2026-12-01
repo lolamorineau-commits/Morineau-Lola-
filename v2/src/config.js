@@ -20,11 +20,9 @@ export const CONFIG = {
   // ratio : '16/9' pour une vidéo horizontale, '9/16' pour un format Reel.
   video: { src: '', ratio: '16/9', poster: '' },
 
-  // Mon histoire, « avant ». La galerie « aujourd'hui » (photos de voyage + le Reel) est dans index.html.
-  // Tant qu'une photo manque, la page affiche un emplacement « à venir ».
+  // Mon histoire : la photo « avant ». La galerie « aujourd'hui » (photos de voyage + le Reel) est dans index.html.
   story: {
-    before: 'assets/avant.jpg', // toi avant, seule dans ta chambre
-    child: '', //                  toi petite (petit polaroïd posé sur la photo avant)  ex. 'assets/petite.jpg'
+    before: 'assets/avant.jpg',
   },
 
   // Captures EN PLUS de celles déjà intégrées aux résultats (Valentine, Betty, la coachée).
