@@ -11,6 +11,7 @@ const PALETTES = [
 ].map((p) => p.map((c) => new THREE.Color(c)));
 
 const TYPES = ['peony', 'heart', 'ring', 'willow', 'glitter', 'double', 'heart', 'peony'];
+const TRAIL = 4; // each spark is drawn with 3 fading ghosts behind it: glowing streaks
 
 export class Fireworks {
   constructor(max = 9000) {
@@ -32,12 +33,17 @@ export class Fireworks {
     this.alive = 0;
     this.queue = [];
     this.clock = 0;
+    // render buffers (spark + its trail ghosts)
+    this.rPos = new Float32Array(max * TRAIL * 3);
+    this.rCol = new Float32Array(max * TRAIL * 3);
+    this.rSize = new Float32Array(max * TRAIL);
+    this.rAlpha = new Float32Array(max * TRAIL);
 
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aColor', new THREE.BufferAttribute(this.col, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aAlpha', new THREE.BufferAttribute(this.alpha, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('position', new THREE.BufferAttribute(this.rPos, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aColor', new THREE.BufferAttribute(this.rCol, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aSize', new THREE.BufferAttribute(this.rSize, 1).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('aAlpha', new THREE.BufferAttribute(this.rAlpha, 1).setUsage(THREE.DynamicDrawUsage));
     this.geo = g;
     this.mat = new THREE.ShaderMaterial({
       uniforms: { uDpr: { value: 1 } },
@@ -114,9 +120,12 @@ export class Fireworks {
     this.queue.push({ at: this.clock + delay, x, y, type, palette, rocket: false, scale });
   }
 
-  /** A full show: n shells spread over `duration` seconds. */
+  /** A full show: an instant opening salvo, then n shells spread over `duration` seconds. */
   show(duration = 3.5, n = 14) {
     const W = this.W, H = this.H;
+    [[0.5, 0.3, 'heart'], [0.22, 0.38, 'peony'], [0.78, 0.36, 'double'], [0.36, 0.2, 'glitter'], [0.64, 0.22, 'ring']].forEach(([fx, fy, type], j) =>
+      this.burst(W * fx, H * fy, type, PALETTES[j % PALETTES.length], j * 0.12, j ? 0.9 : 1.15)
+    );
     for (let k = 0; k < n; k++) {
       const d = (k / n) * duration + rand(0, 0.25);
       this.launch(rand(W * 0.12, W * 0.88), rand(H * 0.12, H * 0.45), undefined, undefined, d);
@@ -128,12 +137,17 @@ export class Fireworks {
   }
 
   _explode(x, yUp, type, palette, scale = 1) {
-    const S = Math.min(this.W, this.H) * 0.42 * scale;
-    const sz = Math.max(3.2, Math.min(this.W, this.H) / 150) * Math.sqrt(scale);
+    const m = Math.min(this.W, this.H);
+    const S = m * 0.46 * scale;
+    // sparks sized for the screen: never tiny on phones, never blobby on desktops
+    const sz = Math.min(9, Math.max(5.5, m / 105)) * Math.sqrt(scale);
     const c = () => pick(palette);
+    // bloom: a short, soft flash at the heart of every burst
+    this.spawn(x, yUp, 0, 0, palette[0].clone().lerp(new THREE.Color('#fff'), 0.45), Math.min(220, S * 0.75), 0.32, 1, 1, 0);
+    this.spawn(x, yUp, 0, 0, new THREE.Color('#fff'), Math.min(90, S * 0.28), 0.18, 1, 1, 0);
     switch (type) {
       case 'heart': {
-        const n = 150;
+        const n = 180;
         const col = palette[0];
         for (let k = 0; k < n; k++) {
           const t = (k / n) * Math.PI * 2;
@@ -150,7 +164,7 @@ export class Fireworks {
         break;
       }
       case 'ring': {
-        const n = 110;
+        const n = 140;
         const tilt = rand(0.35, 0.9);
         const rot = rand(0, Math.PI);
         for (let k = 0; k < n; k++) {
@@ -175,7 +189,7 @@ export class Fireworks {
         break;
       }
       case 'glitter': {
-        for (let k = 0; k < 170; k++) {
+        for (let k = 0; k < 210; k++) {
           const a = rand(0, Math.PI * 2);
           const z = rand(-1, 1);
           const r = Math.sqrt(1 - z * z);
@@ -192,7 +206,7 @@ export class Fireworks {
       }
       default: {
         // peony
-        for (let k = 0; k < 180; k++) {
+        for (let k = 0; k < 230; k++) {
           const a = rand(0, Math.PI * 2);
           const z = rand(-1, 1);
           const r = Math.sqrt(1 - z * z);
@@ -260,12 +274,30 @@ export class Fireworks {
         }
         continue;
       }
-      let a = Math.pow(lr, 1.3);
+      let a = Math.pow(lr, 0.85);
       if (k === 3) a *= Math.random() < 0.35 ? 0.15 : 1; // glitter twinkle
       if (k === 4 && Math.random() < 0.08)
         this.spawn(this.pos[i * 3], this.pos[i * 3 + 1], 0, -20, new THREE.Color('#ffb627'), this.base[i] * 0.5, 0.6, 1, 0.9, 0.3);
       this.alpha[i] = a;
       this.size[i] = this.base[i] * (0.55 + 0.45 * lr);
+    }
+    // write sparks + trail ghosts (positions stepped back along the velocity)
+    const rp = this.rPos, rc = this.rCol, rs = this.rSize, ra = this.rAlpha;
+    for (let i = 0; i < this.max; i++) {
+      const a = this.kind[i] ? this.alpha[i] : 0;
+      const x = this.pos[i * 3], y = this.pos[i * 3 + 1];
+      const vx = this.vel[i * 2], vy = this.vel[i * 2 + 1];
+      for (let j = 0; j < TRAIL; j++) {
+        const o = i * TRAIL + j;
+        const back = j * 0.016;
+        rp[o * 3] = x - vx * back;
+        rp[o * 3 + 1] = y - vy * back;
+        rc[o * 3] = this.col[i * 3];
+        rc[o * 3 + 1] = this.col[i * 3 + 1];
+        rc[o * 3 + 2] = this.col[i * 3 + 2];
+        rs[o] = this.size[i] * (1 - j * 0.2);
+        ra[o] = a * (j ? 0.55 / j : 1);
+      }
     }
     const attr = this.geo.attributes;
     attr.position.needsUpdate = true;

@@ -56,7 +56,7 @@ const quiz = new Quiz($('#quiz'), {
   },
 });
 
-const state = { phase: 'hero', selfie: null, busy: false, events: [] };
+const state = { phase: 'hero', selfie: null, busy: false, events: [], ctaAt: null };
 
 // ── helpers ──
 function doFlash(peakIn = 0.16) {
@@ -129,6 +129,7 @@ async function begin(source) {
 }
 
 function play() {
+  state.ctaAt = null;
   scrollTo({ top: 0, behavior: 'instant' });
   quiz.root.hidden = true;
   cta.hidden = true;
@@ -176,12 +177,18 @@ function finale() {
   if (state.phase === 'cta') return;
   state.phase = 'cta';
   skipBtn.hidden = true;
-  if (stage && !reduced) stage.fireworks.show(3.4, isSmallScreen() ? 9 : 15);
-  setTimeout(() => {
-    feed.setDim(true);
-    cta.hidden = false;
-    requestAnimationFrame(() => cta.classList.add('on'));
-  }, reduced ? 200 : 2300);
+  if (stage && !reduced) {
+    const fw = stage.fireworks;
+    fw.show(3.6, isSmallScreen() ? 16 : 22);
+    state.ctaAt = fw.clock + 3.2; // fireworks first, then the window (checked in the frame loop)
+  } else setTimeout(showCta, 200);
+}
+
+function showCta() {
+  state.ctaAt = null;
+  feed.setDim(true);
+  cta.hidden = false;
+  requestAnimationFrame(() => cta.classList.add('on'));
 }
 feed.onFinale = finale;
 
@@ -276,6 +283,7 @@ function frame(now) {
       }
       if (stage.mode === 'feed') state.phase = 'feed';
     }
+    if (state.ctaAt != null && stage.fireworks.clock >= state.ctaAt) showCta();
   }
   if (feed.running) {
     let src = state.selfie && state.selfie.square;

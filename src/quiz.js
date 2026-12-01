@@ -110,9 +110,13 @@ export class Quiz {
     const pane = document.createElement('div');
     pane.className = 'quiz-pane';
     pane.innerHTML = html;
-    const old = this.body.firstElementChild;
+    // keep at most one outgoing pane: anything older is removed now, not when its animation ends
+    const panes = [...this.body.children];
+    panes.slice(0, -1).forEach((el) => el.remove());
+    const old = panes[panes.length - 1];
     if (old) {
-      old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-40 * dir}px)` }], { duration: 220, easing: 'ease-in' }).onfinish = () => old.remove();
+      old.style.pointerEvents = 'none';
+      old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-40 * dir}px)` }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = () => old.remove();
     }
     this.body.appendChild(pane);
     pane.animate([{ opacity: 0, transform: `translateX(${40 * dir}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, delay: old ? 120 : 0, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
@@ -182,9 +186,7 @@ export class Quiz {
         <button class="btn-ghost" data-restart>${ICON.replay} Refaire le test</button>`;
       pane.querySelector('[data-restart]').addEventListener('click', () => this.open());
     }
-    const old = this.body.firstElementChild;
-    if (old) old.remove();
-    this.body.appendChild(pane);
+    this.body.replaceChildren(pane);
     pane.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.2,.9,.2,1.2)' });
     this.qualified = ok;
   }
