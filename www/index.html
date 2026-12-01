@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lola Morineau · Traverse l'écran</title>
+  <meta name="description" content="Dépose ton selfie et traverse l'écran. Personal branding pour entrepreneures, coachs et expertes avec Lola Morineau." />
+  <meta name="theme-color" content="#0b0612" />
+  <meta property="og:title" content="Traverse l'écran · Lola Morineau" />
+  <meta property="og:description" content="Dépose ton selfie. Regarde ce qui arrive quand le monde te voit enfin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="grain"></i></div>
+
+  <header class="nav">
+    <a class="brand suck" href="#top">Lola <em>Morineau</em></a>
+    <span class="nav-tag suck">Personal branding</span>
+    <button class="nav-cta suck" data-open-quiz>Faire le test</button>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow suck"><span class="dot"></span>Expérience interactive · 20 secondes</p>
+        <h1 id="headline"><span data-split>Passe de l'autre côté</span> <em data-split>de l'écran.</em></h1>
+        <p class="lede suck">Dépose ton selfie et regarde ce qui arrive quand le monde te voit enfin comme tu es : une experte qu'on suit, qu'on like, qu'on veut.</p>
+
+        <div class="drop-wrap">
+          <label class="drop" id="drop" tabindex="0" aria-label="Déposer ou prendre un selfie">
+            <input type="file" id="file" accept="image/*" />
+            <span class="drop-ring" aria-hidden="true"></span>
+            <span class="drop-photo">
+              <img class="drop-img" alt="" />
+              <span class="drop-inner">
+                <span class="drop-icon" data-icon="upload"></span>
+                <b>Dépose ton selfie</b>
+                <small>ou touche pour en prendre un</small>
+              </span>
+            </span>
+          </label>
+          <div class="drop-side suck">
+            <p class="privacy"><span data-icon="check"></span>100 % local : ta photo ne quitte jamais ton appareil.</p>
+            <button class="link" id="demo" type="button">Pas de selfie sous la main ? Essaie avec mon avatar</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-portal" id="portal" aria-hidden="true"></div>
+      <a class="scroll-hint suck" href="#methode">La méthode <span>↓</span></a>
+    </section>
+
+    <section class="method" id="methode">
+      <p class="kicker reveal">La méthode Lola</p>
+      <h2 class="reveal">Je ne transforme pas seulement ton contenu. <em>Je transforme la femme qui le crée.</em></h2>
+      <ol class="pillars">
+        <li class="reveal"><span>01</span><h3>Clarifier</h3><p>Qui tu es, ce que tu défends, et quoi dire pour qu'on te reconnaisse au premier coup d'œil.</p></li>
+        <li class="reveal"><span>02</span><h3>Assumer</h3><p>Ta singularité et ton expertise. Fini de te cacher derrière le contenu des autres.</p></li>
+        <li class="reveal"><span>03</span><h3>Exprimer</h3><p>Ton identité dans chaque post, chaque story, chaque vidéo. Une voix qu'on reconnaît.</p></li>
+        <li class="reveal"><span>04</span><h3>Transformer</h3><p>Ta visibilité en business. Vendre plus, et plus cher, sans courir après les clientes.</p></li>
+      </ol>
+      <p class="formula reveal">Personnalisation <i>+</i> intuition <i>+</i> stratégie <i>+</i> exigence</p>
+    </section>
+
+    <section class="for-who">
+      <h2 class="reveal">C'est pour toi <em>si…</em></h2>
+      <div class="cols">
+        <ul class="yes reveal">
+          <li>Tu es entrepreneure, coach ou experte et ton activité est déjà lancée</li>
+          <li>Tu génères déjà des revenus et tu veux passer un cap</li>
+          <li>Développer ta visibilité est urgent, pas un projet pour « un jour »</li>
+          <li>Tu es prête à t'impliquer avec quelqu'un d'exigeant</li>
+        </ul>
+        <ul class="no reveal">
+          <li>Tu cherches quelqu'un qui fait tout à ta place</li>
+          <li>Tu n'as pas encore lancé ton activité</li>
+          <li>Tu veux juste un guide gratuit (désolée 😂)</li>
+        </ul>
+      </div>
+      <div class="final-cta reveal">
+        <button class="btn-primary" data-scroll-top type="button"><span data-icon="sparkle"></span>Dépose ton selfie</button>
+        <button class="btn-ghost" data-open-quiz type="button">Passer direct au test</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© Lola Morineau · Coach personal branding</p>
+    <p class="fine">Simulation créative : les écrans et les chiffres sont fictifs, là pour rêver, pas pour promettre. Instagram, TikTok et YouTube sont des marques de leurs propriétaires respectifs ; ce site n'est affilié à aucune de ces plateformes. Ta photo est traitée uniquement dans ton navigateur.</p>
+  </footer>
+
+  <!-- the « after » -->
+  <section id="feed" class="feed" hidden aria-label="Simulation : ton avatar sur les réseaux">
+    <h2 class="feed-caption"></h2>
+    <div class="feed-stage"></div>
+    <div class="feed-pills" aria-hidden="true"></div>
+    <p class="feed-note">Simulation · les vrais résultats, on en parle en appel</p>
+  </section>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <div id="cta" class="cta-window" hidden>
+    <div class="cta-card" role="dialog" aria-labelledby="cta-title">
+      <span class="cta-eyebrow">Ça, c'était la simulation.</span>
+      <h2 id="cta-title">Prête à le vivre <em>pour de vrai</em> ?</h2>
+      <p>Je travaille avec des entrepreneures déjà lancées, prêtes à passer un cap. 7 petites questions pour voir si on est faites pour bosser ensemble. Si on matche, tu m'écris direct sur WhatsApp.</p>
+      <button class="btn-primary btn-big" data-cta-quiz type="button"><span data-icon="whatsapp" class="wa-ic"></span>Je réserve mon 1er appel <small>30 s</small></button>
+      <button class="link" data-replay type="button"><span data-icon="replay"></span>Revoir l'animation</button>
+    </div>
+  </div>
+
+  <div id="quiz" class="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-q"></div>
+  <div id="flash" aria-hidden="true"></div>
+  <button id="skip" class="skip" hidden type="button">Passer ›</button>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
